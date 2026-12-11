@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisque &amp; Bytes – Software für Keramikmalstudios</title>
+<meta name="description" content="Bisque & Bytes: die All-in-One-Software für Keramikmalstudios. Buchung, Gutscheine, Kasse, Abhol-App und Lieferantenkatalog in einem System. Bald verfügbar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #23272b;
+    --ink-soft: #4a5057;
+    --bisque: #f5eee5;
+    --paper: #fffdf9;
+    --orange: #e8742a;
+    --orange-dark: #c95e1a;
+    --line: #e4d9cb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: var(--ink);
+    color: #fff;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand-name { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+  .brand-name .amp { color: var(--orange); }
+  .lang button {
+    background: none; border: 1px solid #5b6168; color: #cfd3d7;
+    font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { border-color: var(--orange); color: #fff; }
+
+  .hero { padding: 72px 0 96px; }
+  .badge {
+    display: inline-block; background: var(--orange); color: #fff;
+    font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 6px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.5vw, 58px); line-height: 1.08; margin: 24px 0 16px;
+    letter-spacing: -.5px; max-width: 14em;
+  }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: #cfd3d7; max-width: 36em; margin: 0 0 32px; }
+  .tagline { font-size: 18px; font-weight: 600; color: var(--orange); margin: 0 0 32px; }
+  .cta {
+    display: inline-block; background: var(--orange); color: #fff; text-decoration: none;
+    font-weight: 700; padding: 14px 24px; border-radius: 8px;
+  }
+  .cta:hover { background: var(--orange-dark); }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(26px, 3.5vw, 34px); margin: 0 0 12px; letter-spacing: -.3px; }
+  .section-lead { color: var(--ink-soft); max-width: 40em; margin: 0 0 40px; font-size: 17px; }
+
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  .card .num {
+    display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center;
+    border-radius: 50%; background: var(--bisque); color: var(--orange-dark);
+    font-weight: 700; font-size: 14px; margin-bottom: 12px;
+  }
+
+  .flow { background: var(--bisque); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
+  .steps li { background: var(--paper); border-radius: 12px; padding: 20px; border-left: 4px solid var(--orange); }
+  .steps strong { display: block; margin-bottom: 4px; }
+  .steps span { color: var(--ink-soft); font-size: 15px; }
+
+  .showroom { text-align: center; }
+  .showroom p { max-width: 36em; margin: 0 auto 24px; color: var(--ink-soft); font-size: 17px; }
+  .places { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .place {
+    border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; background: #fff;
+    font-weight: 600;
+  }
+
+  .contact { background: var(--ink); color: #fff; text-align: center; }
+  .contact p { color: #cfd3d7; max-width: 34em; margin: 0 auto 28px; font-size: 17px; }
+
+  footer { background: #1b1e21; color: #9aa0a6; font-size: 14px; padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: #cfd3d7; text-decoration: none; margin-left: 16px; }
+  footer a:first-child { margin-left: 0; }
+
+  [data-lang="en"] { display: none !important; }
+  html[lang="en"] [data-lang="de"] { display: none !important; }
+  html[lang="en"] [data-lang="en"] { display: revert !important; }
+  html[lang="en"] .steps [data-lang="en"] { display: block !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./" aria-label="Bisque &amp; Bytes">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <text x="4" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#e8742a">&amp;</text>
+          <rect x="34" y="6" width="5" height="5" fill="#e8742a"/>
+          <rect x="40" y="12" width="4" height="4" fill="#e8742a" opacity=".7"/>
+          <rect x="34" y="16" width="3" height="3" fill="#e8742a" opacity=".45"/>
+        </svg>
+        <span class="brand-name">Bisque <span class="amp">&amp;</span> Bytes</span>
+      </a>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <span class="badge" data-lang="de">Bald verfügbar</span>
+      <span class="badge" data-lang="en">Coming soon</span>
+
+      <h1 data-lang="de">Die Software für Keramikmalstudios.</h1>
+      <h1 data-lang="en">Smart software for ceramic studios.</h1>
+
+      <p class="tagline" data-lang="de">Vom Rohling bis zum Brand – alles im Griff.</p>
+      <p class="tagline" data-lang="en">More painting, less paperwork.</p>
+
+      <p class="lead" data-lang="de">Buchung, Gutscheine, Kasse, Brennofen-Status, Abholung und Nachbestellung beim Großhändler: ein System statt Zettelwirtschaft, Excel und fünf einzelner Tools. Entwickelt im eigenen Studio-Alltag.</p>
+      <p class="lead" data-lang="en">Bookings, vouchers, till, kiln status, pickup and wholesale reordering: one system instead of paper tickets, spreadsheets and five separate tools. Built in our own studios.</p>
+
+      <a class="cta" href="#kontakt" data-lang="de">Frühen Zugang anfragen</a>
+      <a class="cta" href="#kontakt" data-lang="en">Request early access</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 data-lang="de">Alles, was Ihr Studio braucht</h2>
+      <h2 data-lang="en">Everything your studio needs</h2>
+      <p class="section-lead" data-lang="de">Acht Bausteine, die zusammenarbeiten. Für Studios in Deutschland und der Schweiz.</p>
+      <p class="section-lead" data-lang="en">Eight modules that work together. For studios in Germany and Switzerland.</p>
+
+      <div class="grid">
+        <div class="card"><span class="num">1</span>
+          <h3 data-lang="de">Studio-Website</h3><h3 data-lang="en">Studio website</h3>
+          <p data-lang="de">Moderne Website mit Galerie, Preisen und Öffnungszeiten, DSGVO-konform.</p>
+          <p data-lang="en">A modern website with gallery, prices and opening hours, GDPR compliant.</p></div>
+        <div class="card"><span class="num">2</span>
+          <h3 data-lang="de">Online-Buchung</h3><h3 data-lang="en">Online booking</h3>
+          <p data-lang="de">Tischreservierungen, Kindergeburtstage und Gruppen mit automatischer Erinnerung.</p>
+          <p data-lang="en">Table reservations, kids' parties and groups, with automatic reminders.</p></div>
+        <div class="card"><span class="num">3</span>
+          <h3 data-lang="de">Gutscheine</h3><h3 data-lang="en">Gift vouchers</h3>
+          <p data-lang="de">Online-Gutscheine rund um die Uhr und Gutscheinkarten im Studio, mit Restwert-Verwaltung.</p>
+          <p data-lang="en">Online vouchers around the clock and gift cards in the studio, with balance tracking.</p></div>
+        <div class="card"><span class="num">4</span>
+          <h3 data-lang="de">Check-in &amp; Abhol-App</h3><h3 data-lang="en">Check-in &amp; pickup app</h3>
+          <p data-lang="de">QR-Check-in am Tisch, Foto der bemalten Stücke, Brennofen-Status und Abhol-Nachricht an den Gast.</p>
+          <p data-lang="en">QR check-in at the table, a photo of every painted piece, kiln status and a pickup message to the guest.</p></div>
+        <div class="card"><span class="num">5</span>
+          <h3 data-lang="de">Kassensystem</h3><h3 data-lang="en">Point of sale</h3>
+          <p data-lang="de">Touch-Kasse mit integriertem Scanner und Bondrucker. Cloud-TSE für Deutschland, TWINT für die Schweiz.</p>
+          <p data-lang="en">Touch till with built-in scanner and receipt printer. Cloud TSE for Germany, TWINT for Switzerland.</p></div>
+        <div class="card"><span class="num">6</span>
+          <h3 data-lang="de">Lager</h3><h3 data-lang="en">Inventory</h3>
+          <p data-lang="de">Rohlinge und Glasuren in Echtzeit, automatisch abgebucht bei jedem Verkauf.</p>
+          <p data-lang="en">Bisque and glazes in real time, deducted automatically with every sale.</p></div>
+        <div class="card"><span class="num">7</span>
+          <h3 data-lang="de">Lieferantenkatalog</h3><h3 data-lang="en">Supplier catalogue</h3>
+          <p data-lang="de">Kataloge der Großhändler mit Fotos und Preisen, Nachbestellung mit einem Klick.</p>
+          <p data-lang="en">Wholesaler catalogues with photos and prices, reorder in one click.</p></div>
+        <div class="card"><span class="num">8</span>
+          <h3 data-lang="de">Buchhaltungs-Export</h3><h3 data-lang="en">Accounting export</h3>
+          <p data-lang="de">Tagesabschlüsse und Kassenbuch automatisch, Export für DATEV und Bexio.</p>
+          <p data-lang="en">Daily closings and cash book done automatically, export for DATEV and Bexio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="wrap">
+      <h2 data-lang="de">Vom Rohling bis zur Abholung</h2>
+      <h2 data-lang="en">From bisque to pickup</h2>
+      <p class="section-lead" data-lang="de">So läuft ein Besuch im Studio, ohne einen einzigen Zettel.</p>
+      <p class="section-lead" data-lang="en">How a studio visit runs, without a single paper ticket.</p>
+      <ol class="steps">
+        <li><strong data-lang="de">Check-in am Tisch</strong><strong data-lang="en">Check in at the table</strong>
+          <span data-lang="de">Der Gast scannt den QR-Code und meldet seine Stücke an.</span>
+          <span data-lang="en">The guest scans the QR code and registers their pieces.</span></li>
+        <li><strong data-lang="de">Kasse &amp; Foto</strong><strong data-lang="en">Till &amp; photo</strong>
+          <span data-lang="de">Bezahlen, Foto der bemalten Stücke, Regalplatz zuweisen.</span>
+          <span data-lang="en">Payment, a photo of the painted pieces, a shelf spot assigned.</span></li>
+        <li><strong data-lang="de">Brennofen</strong><strong data-lang="en">Kiln</strong>
+          <span data-lang="de">Ein Tipp genügt: eingecheckt, im Ofen, abholbereit.</span>
+          <span data-lang="en">One tap: checked in, in the kiln, ready for pickup.</span></li>
+        <li><strong data-lang="de">Abholung</strong><strong data-lang="en">Pickup</strong>
+          <span data-lang="de">Der Gast bekommt automatisch Bescheid, mit Foto und Link zur nächsten Buchung.</span>
+          <span data-lang="en">The guest is notified automatically, with a photo and a link to book again.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="showroom">
+    <div class="wrap">
+      <h2 data-lang="de">Überzeugen Sie sich selbst</h2>
+      <h2 data-lang="en">See it for yourself</h2>
+      <p data-lang="de">Bisque &amp; Bytes läuft jeden Tag in unseren eigenen Keramikmal-Cafés. Besuchen Sie uns und sehen Sie das System im Einsatz.</p>
+      <p data-lang="en">Bisque &amp; Bytes runs every day in our own pottery-painting cafés. Visit us and see the system at work.</p>
+      <div class="places">
+        <span class="place">Hohenems</span>
+        <span class="place">Dornbirn</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <h2 data-lang="de">Frühen Zugang sichern</h2>
+      <h2 data-lang="en">Get early access</h2>
+      <p data-lang="de">Wir starten mit ausgewählten Pilot-Studios. Schreiben Sie uns, wenn Ihr Studio dabei sein möchte.</p>
+      <p data-lang="en">We are starting with a few pilot studios. Write to us if your studio would like to join.</p>
+      <a class="cta" href="mailto:hallo@bisquebites.pro?subject=Bisque%20%26%20Bytes%20-%20Pilot-Studio">hallo@bisquebites.pro</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bisque &amp; Bytes</span>
+    <span>
+      <a href="datenschutz.html" data-lang="de">Datenschutz</a>
+      <a href="datenschutz.html" data-lang="en">Privacy</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'en'
+        ? 'Bisque & Bytes – Software for ceramic studios'
+        : 'Bisque & Bytes – Software für Keramikmalstudios';
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+    var nav = (navigator.language || 'de').toLowerCase();
+    if (nav.indexOf('de') !== 0) setLang('en');
+  })();
+</script>
+</body>
+</html>
