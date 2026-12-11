@@ -5,113 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bisque &amp; Bytes – Software für Keramikmalstudios</title>
 <meta name="description" content="Bisque & Bytes: die All-in-One-Software für Keramikmalstudios. Buchung, Gutscheine, Kasse, Abhol-App und Lieferantenkatalog in einem System. Bald verfügbar.">
+<meta name="theme-color" content="#23272b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root {
     --ink: #23272b;
+    --ink-2: #2d3237;
     --ink-soft: #4a5057;
     --bisque: #f5eee5;
     --paper: #fffdf9;
     --orange: #e8742a;
     --orange-dark: #c95e1a;
     --line: #e4d9cb;
+    --teal: #2f8f8a;
+    --cobalt: #2b5fa8;
+    --mustard: #e2b23c;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
     background: var(--paper);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: var(--orange-dark); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
+  /* ---------- header + hero ---------- */
   header {
-    background: var(--ink);
+    background:
+      radial-gradient(600px 420px at 78% 45%, rgba(232,116,42,.18), transparent 70%),
+      radial-gradient(500px 360px at 10% 0%, rgba(47,143,138,.14), transparent 70%),
+      var(--ink);
     color: #fff;
   }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 0;
-  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
   .brand svg { width: 44px; height: 44px; }
   .brand-name { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
-  .brand-name .amp { color: var(--orange); }
+  .brand-name .amp { color: var(--orange); font-family: var(--serif); }
   .lang button {
     background: none; border: 1px solid #5b6168; color: #cfd3d7;
     font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
   }
   .lang button[aria-pressed="true"] { border-color: var(--orange); color: #fff; }
 
-  .hero { padding: 72px 0 96px; }
+  .hero {
+    display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: center;
+    padding: 40px 0 40px;
+  }
   .badge {
-    display: inline-block; background: var(--orange); color: #fff;
-    font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
-    padding: 6px 12px; border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(232,116,42,.15); color: #ffb27d;
+    border: 1px solid rgba(232,116,42,.45);
+    font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px;
   }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 2s infinite; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; }
   h1 {
-    font-size: clamp(34px, 5.5vw, 58px); line-height: 1.08; margin: 24px 0 16px;
-    letter-spacing: -.5px; max-width: 14em;
+    font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; margin: 22px 0 18px; letter-spacing: -.5px;
   }
-  .lead { font-size: clamp(17px, 2vw, 20px); color: #cfd3d7; max-width: 36em; margin: 0 0 32px; }
-  .tagline { font-size: 18px; font-weight: 600; color: var(--orange); margin: 0 0 32px; }
+  h1 em { font-style: italic; color: var(--orange); }
+  .tagline { font-size: 18px; font-weight: 600; color: #ffb27d; margin: 0 0 16px; }
+  .lead { font-size: clamp(16.5px, 1.6vw, 18.5px); color: #cfd3d7; max-width: 34em; margin: 0 0 32px; }
   .cta {
     display: inline-block; background: var(--orange); color: #fff; text-decoration: none;
-    font-weight: 700; padding: 14px 24px; border-radius: 8px;
+    font-weight: 700; padding: 15px 26px; border-radius: 10px;
+    box-shadow: 0 10px 30px -10px rgba(232,116,42,.7);
+    transition: transform .15s, background .15s, box-shadow .15s;
   }
-  .cta:hover { background: var(--orange-dark); }
+  .cta:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(232,116,42,.8); }
 
-  section { padding: 72px 0; }
-  h2 { font-size: clamp(26px, 3.5vw, 34px); margin: 0 0 12px; letter-spacing: -.3px; }
-  .section-lead { color: var(--ink-soft); max-width: 40em; margin: 0 0 40px; font-size: 17px; }
-
-  .grid {
-    display: grid; gap: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  .art { position: relative; }
+  .art svg.scene { width: 100%; height: auto; display: block; }
+  .pix { animation: drift 5s ease-in-out infinite; }
+  .pix:nth-of-type(2) { animation-delay: .6s; } .pix:nth-of-type(3) { animation-delay: 1.2s; } .pix:nth-of-type(4) { animation-delay: 1.8s; }
+  .note {
+    position: absolute; display: flex; align-items: center; gap: 12px;
+    background: #fff; color: var(--ink); border-radius: 14px; padding: 12px 16px 12px 12px;
+    box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); font-size: 14px; line-height: 1.3;
+    animation: float 6s ease-in-out infinite; max-width: 250px;
   }
+  .note b { display: block; font-size: 14.5px; }
+  .note small { color: var(--ink-soft); font-size: 12.5px; }
+  .note .dot { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+  .note-ready { left: -4%; bottom: 6%; }
+  .note-ready .dot { background: #e3f4ea; color: #2f8f5a; }
+  .note-book { right: -2%; top: 2%; animation-delay: -3s; }
+  .note-book .dot { background: #fdeee3; color: var(--orange-dark); }
+
+  .drip { display: block; width: 100%; height: 60px; margin-top: -1px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 80px 0; }
+  h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.3px; }
+  .kicker { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--orange-dark); margin-bottom: 10px; }
+  .section-lead { color: var(--ink-soft); max-width: 40em; margin: 0 0 44px; font-size: 17.5px; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .card {
-    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
   }
+  .card:hover { transform: translateY(-4px); border-color: #ecc9ac; box-shadow: 0 18px 36px -20px rgba(201,94,26,.45); }
   .card h3 { margin: 0 0 8px; font-size: 18px; }
   .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
-  .card .num {
-    display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center;
-    border-radius: 50%; background: var(--bisque); color: var(--orange-dark);
-    font-weight: 700; font-size: 14px; margin-bottom: 12px;
+  .ico {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px;
+    background: var(--bisque); color: var(--orange-dark);
   }
+  .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card:nth-child(3n+2) .ico { background: #e3f1f0; color: var(--teal); }
+  .card:nth-child(3n) .ico { background: #e6ecf6; color: var(--cobalt); }
 
-  .flow { background: var(--bisque); }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
-  .steps li { background: var(--paper); border-radius: 12px; padding: 20px; border-left: 4px solid var(--orange); }
-  .steps strong { display: block; margin-bottom: 4px; }
+  .flow { background: var(--bisque); position: relative; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: s; }
+  .steps li {
+    background: var(--paper); border-radius: 18px; padding: 18px 20px 22px; position: relative;
+    counter-increment: s; box-shadow: 0 1px 0 var(--line);
+  }
+  .steps li::before {
+    content: counter(s); position: absolute; top: 14px; left: 16px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--orange); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center;
+  }
+  .steps .step-art { display: block; width: 100%; height: 120px; margin: 4px 0 12px; }
+  .steps strong { display: block; margin-bottom: 4px; font-size: 17px; }
   .steps span { color: var(--ink-soft); font-size: 15px; }
 
-  .showroom { text-align: center; }
+  .showroom { text-align: center; padding-top: 72px; }
+  .shelf { width: min(640px, 100%); height: auto; display: block; margin: 0 auto 28px; }
   .showroom p { max-width: 36em; margin: 0 auto 24px; color: var(--ink-soft); font-size: 17px; }
   .places { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .place {
-    border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; background: #fff;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; background: #fff;
     font-weight: 600; color: var(--ink); text-decoration: none;
-    transition: border-color .15s, color .15s;
+    transition: border-color .15s, color .15s, transform .15s;
   }
-  .place:hover, .place:focus-visible { border-color: var(--orange); color: var(--orange-dark); }
+  .place::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .place:hover, .place:focus-visible { border-color: var(--orange); color: var(--orange-dark); transform: translateY(-2px); }
 
-  .contact { background: var(--ink); color: #fff; text-align: center; }
-  .contact p { color: #cfd3d7; max-width: 34em; margin: 0 auto 28px; font-size: 17px; }
+  .contact {
+    color: #fff; text-align: center; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0) 0 0 / 22px 22px,
+      radial-gradient(700px 300px at 50% 120%, rgba(232,116,42,.35), transparent 70%),
+      var(--ink);
+  }
+  .contact p { color: #cfd3d7; max-width: 34em; margin: 0 auto 30px; font-size: 17px; }
+  .contact .mini { width: 84px; height: 84px; margin: 0 auto 12px; display: block; }
 
   footer { background: #1b1e21; color: #9aa0a6; font-size: 14px; padding: 28px 0; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer a { color: #cfd3d7; text-decoration: none; margin-left: 16px; }
   footer a:first-child { margin-left: 0; }
 
+  /* ---------- motion ---------- */
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(6px, -8px); opacity: .75; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(232,116,42,.6); } 70% { box-shadow: 0 0 0 8px rgba(232,116,42,0); } 100% { box-shadow: 0 0 0 0 rgba(232,116,42,0); } }
+  @keyframes glow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+  .kiln-glow { animation: glow 2.4s ease-in-out infinite; }
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .art { max-width: 520px; margin: 0 auto; width: 100%; }
+    .note { font-size: 13px; padding: 10px 12px 10px 10px; max-width: 210px; }
+    .note-ready { left: 0; } .note-book { right: 0; }
+  }
+
   [data-lang="en"] { display: none !important; }
   html[lang="en"] [data-lang="de"] { display: none !important; }
   html[lang="en"] [data-lang="en"] { display: revert !important; }
-  html[lang="en"] .steps [data-lang="en"] { display: block !important; }
+  html[lang="en"] .steps [data-lang="en"], html[lang="en"] .note [data-lang="en"] { display: block !important; }
+  html[lang="en"] .badge[data-lang="en"] { display: inline-flex !important; }
+  html[lang="en"] .kicker[data-lang="en"] { display: block !important; }
 </style>
 </head>
 <body>
@@ -135,62 +215,169 @@
     </div>
 
     <div class="hero">
-      <span class="badge" data-lang="de">Bald verfügbar</span>
-      <span class="badge" data-lang="en">Coming soon</span>
+      <div>
+        <span class="badge" data-lang="de">Bald verfügbar</span>
+        <span class="badge" data-lang="en">Coming soon</span>
 
-      <h1 data-lang="de">Die Software für Keramikmalstudios.</h1>
-      <h1 data-lang="en">Smart software for ceramic studios.</h1>
+        <h1 data-lang="de">Die Software für <em>Keramik&shy;malstudios.</em></h1>
+        <h1 data-lang="en">Smart software for <em>ceramic studios.</em></h1>
 
-      <p class="tagline" data-lang="de">Vom Rohling bis zum Brand – alles im Griff.</p>
-      <p class="tagline" data-lang="en">More painting, less paperwork.</p>
+        <p class="tagline" data-lang="de">Vom Rohling bis zum Brand – alles im Griff.</p>
+        <p class="tagline" data-lang="en">More painting, less paperwork.</p>
 
-      <p class="lead" data-lang="de">Buchung, Gutscheine, Kasse, Brennofen-Status, Abholung und Nachbestellung beim Großhändler: ein System statt Zettelwirtschaft, Excel und fünf einzelner Tools. Entwickelt im eigenen Studio-Alltag.</p>
-      <p class="lead" data-lang="en">Bookings, vouchers, till, kiln status, pickup and wholesale reordering: one system instead of paper tickets, spreadsheets and five separate tools. Built in our own studios.</p>
+        <p class="lead" data-lang="de">Buchung, Gutscheine, Kasse, Brennofen-Status, Abholung und Nachbestellung beim Großhändler: ein System statt Zettelwirtschaft, Excel und fünf einzelner Tools. Entwickelt im eigenen Studio-Alltag.</p>
+        <p class="lead" data-lang="en">Bookings, vouchers, till, kiln status, pickup and wholesale reordering: one system instead of paper tickets, spreadsheets and five separate tools. Built in our own studios.</p>
 
-      <a class="cta" href="#kontakt" data-lang="de">Frühen Zugang anfragen</a>
-      <a class="cta" href="#kontakt" data-lang="en">Request early access</a>
+        <a class="cta" href="#kontakt" data-lang="de">Frühen Zugang anfragen</a>
+        <a class="cta" href="#kontakt" data-lang="en">Request early access</a>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <svg class="scene" viewBox="0 0 540 470">
+          <defs>
+            <circle id="rimDot" cx="340" cy="60" r="7"/>
+            <clipPath id="vaseClip"><path d="M455 268c-10 0-12 10-10 22 3 18-37 42-37 84 0 30 23 50 47 50s47-20 47-50c0-42-40-66-37-84 2-12 0-22-10-22z"/></clipPath>
+            <clipPath id="mugClip"><path d="M120 250h150v118c0 40-40 42-40 42h-70s-40-2-40-42z"/></clipPath>
+            <radialGradient id="plateShade" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#eee2d2"/></radialGradient>
+          </defs>
+
+          <!-- plate -->
+          <circle cx="352" cy="212" r="160" fill="#000" opacity=".28"/>
+          <circle cx="340" cy="198" r="160" fill="url(#plateShade)"/>
+          <circle cx="340" cy="198" r="114" fill="#f3e8da" stroke="#e4d6c3" stroke-width="2"/>
+          <g>
+            <use href="#rimDot" transform="rotate(0.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(22.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(45.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(67.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(90.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(112.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(135.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(157.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(180.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(202.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(225.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(247.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(270.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(292.5 340 198)" fill="#2b5fa8"/>
+            <use href="#rimDot" transform="rotate(315.0 340 198)" fill="#e8742a"/>
+            <use href="#rimDot" transform="rotate(337.5 340 198)" fill="#2b5fa8"/>
+          </g>
+          <!-- painted flower -->
+          <g fill="none" stroke="#2b5fa8" stroke-width="5" stroke-linecap="round">
+            <path d="M340 198c-30-20-50-55-48-92"/><path d="M340 198c35-10 66-4 92 18"/><path d="M340 198c-12 34-40 58-74 64"/>
+          </g>
+          <g fill="#2f8f8a">
+            <ellipse cx="300" cy="140" rx="9" ry="20" transform="rotate(-30 300 140)"/>
+            <ellipse cx="408" cy="200" rx="9" ry="20" transform="rotate(70 408 200)"/>
+            <ellipse cx="296" cy="252" rx="9" ry="20" transform="rotate(50 296 252)"/>
+          </g>
+          <g transform="translate(340 198)">
+            <g fill="#e8742a">
+              <ellipse rx="14" ry="34" cy="-30"/>
+              <ellipse rx="14" ry="34" cy="-30" transform="rotate(60)"/>
+              <ellipse rx="14" ry="34" cy="-30" transform="rotate(120)"/>
+              <ellipse rx="14" ry="34" cy="-30" transform="rotate(180)"/>
+              <ellipse rx="14" ry="34" cy="-30" transform="rotate(240)"/>
+              <ellipse rx="14" ry="34" cy="-30" transform="rotate(300)"/>
+            </g>
+            <circle r="15" fill="#e2b23c"/><circle r="6" fill="#c9643a"/>
+          </g>
+
+          <!-- vase -->
+          <ellipse cx="455" cy="424" rx="54" ry="9" fill="#000" opacity=".3"/>
+          <path d="M455 268c-10 0-12 10-10 22 3 18-37 42-37 84 0 30 23 50 47 50s47-20 47-50c0-42-40-66-37-84 2-12 0-22-10-22z" fill="#e2b23c"/>
+          <g clip-path="url(#vaseClip)">
+            <rect x="400" y="338" width="110" height="12" fill="#c9643a"/>
+            <rect x="400" y="360" width="110" height="5" fill="#c9643a"/>
+            <path d="M400 392q9-10 18 0t18 0 18 0 18 0 18 0 18 0" fill="none" stroke="#fffaf3" stroke-width="4"/>
+            <rect x="424" y="290" width="8" height="120" rx="4" fill="#fff" opacity=".22"/>
+          </g>
+          <ellipse cx="455" cy="270" rx="13" ry="4" fill="#b88a26"/>
+
+          <!-- mug -->
+          <ellipse cx="200" cy="414" rx="100" ry="12" fill="#000" opacity=".3"/>
+          <path d="M268 286c48 0 48 78 0 78v-18c24 0 24-42 0-42z" fill="#2a807b"/>
+          <path d="M120 250h150v118c0 40-40 42-40 42h-70s-40-2-40-42z" fill="#2f8f8a"/>
+          <g clip-path="url(#mugClip)">
+            <path d="M118 256H272V282c-8 0-8 18-15 18s-6-18-15-18-9 28-18 28-8-28-19-28-8 14-17 14-8-14-18-14-9 22-18 22-8-22-17-22-7 10-15 10z" fill="#f5eee5"/>
+            <g fill="#e2b23c"><circle cx="150" cy="332" r="8"/><circle cx="190" cy="352" r="8"/><circle cx="232" cy="330" r="8"/><circle cx="168" cy="382" r="8"/><circle cx="214" cy="388" r="8"/><circle cx="252" cy="370" r="6"/></g>
+            <g fill="#e8742a"><circle cx="150" cy="332" r="3"/><circle cx="190" cy="352" r="3"/><circle cx="232" cy="330" r="3"/><circle cx="168" cy="382" r="3"/><circle cx="214" cy="388" r="3"/></g>
+            <rect x="132" y="296" width="9" height="90" rx="4.5" fill="#fff" opacity=".2"/>
+          </g>
+          <ellipse cx="195" cy="250" rx="75" ry="13" fill="#e9dccb"/>
+          <ellipse cx="195" cy="251" rx="65" ry="9" fill="#3b2a20" opacity=".55"/>
+
+          <!-- brush -->
+          <g transform="translate(36 86) rotate(32)">
+            <rect x="0" y="-6" width="122" height="12" rx="6" fill="#a8714a"/>
+            <rect x="0" y="-6" width="122" height="4" rx="2" fill="#c08a60"/>
+            <rect x="118" y="-7.5" width="26" height="15" rx="2" fill="#c9cdd2"/>
+            <path d="M144-7c21 0 38 5 46 7-8 2-25 7-46 7z" fill="#e8742a"/>
+          </g>
+          <!-- bytes flying off the brush -->
+          <rect class="pix" x="212" y="166" width="12" height="12" fill="#e8742a"/>
+          <rect class="pix" x="232" y="146" width="9" height="9" fill="#e2b23c"/>
+          <rect class="pix" x="248" y="130" width="7" height="7" fill="#2f8f8a"/>
+          <rect class="pix" x="260" y="116" width="5" height="5" fill="#e8742a" opacity=".7"/>
+        </svg>
+
+        <div class="note note-book">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <span><b data-lang="de">Neue Buchung</b><b data-lang="en">New booking</b>
+            <small data-lang="de">Sa 14:00 · Kindergeburtstag · 8 Plätze</small><small data-lang="en">Sat 2 pm · Kids' party · 8 seats</small></span>
+        </div>
+        <div class="note note-ready">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span><b data-lang="de">Abholbereit</b><b data-lang="en">Ready for pickup</b>
+            <small data-lang="de">Ihre Tasse ist gebrannt und wartet in Regal B3.</small><small data-lang="en">Your mug is fired and waiting on shelf B3.</small></span>
+        </div>
+      </div>
     </div>
   </div>
 </header>
+<svg class="drip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#23272b" d="M0 0H1440V14C1420 14 1418 38 1404 38S1392 14 1370 14H1230C1214 14 1214 52 1200 52S1188 14 1170 14H1010C996 14 996 30 986 30S978 14 962 14H760C742 14 744 46 728 46S714 14 696 14H520C506 14 506 34 496 34S488 14 474 14H300C284 14 284 56 268 56S254 14 236 14H110C98 14 98 30 90 30S84 14 72 14H0Z"/></svg>
 
 <main>
   <section>
     <div class="wrap">
+      <span class="kicker" data-lang="de">Ein System, acht Bausteine</span>
+      <span class="kicker" data-lang="en">One system, eight modules</span>
       <h2 data-lang="de">Alles, was Ihr Studio braucht</h2>
       <h2 data-lang="en">Everything your studio needs</h2>
       <p class="section-lead" data-lang="de">Acht Bausteine, die zusammenarbeiten. Für Studios in Deutschland und der Schweiz.</p>
       <p class="section-lead" data-lang="en">Eight modules that work together. For studios in Germany and Switzerland.</p>
 
       <div class="grid">
-        <div class="card"><span class="num">1</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/><path d="M7 13h6M7 16h10"/></svg></span>
           <h3 data-lang="de">Studio-Website</h3><h3 data-lang="en">Studio website</h3>
           <p data-lang="de">Moderne Website mit Galerie, Preisen und Öffnungszeiten, DSGVO-konform.</p>
           <p data-lang="en">A modern website with gallery, prices and opening hours, GDPR compliant.</p></div>
-        <div class="card"><span class="num">2</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg></span>
           <h3 data-lang="de">Online-Buchung</h3><h3 data-lang="en">Online booking</h3>
           <p data-lang="de">Tischreservierungen, Kindergeburtstage und Gruppen mit automatischer Erinnerung.</p>
           <p data-lang="en">Table reservations, kids' parties and groups, with automatic reminders.</p></div>
-        <div class="card"><span class="num">3</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M2 7h20v3H2zM12 7v14M12 7C10 2.5 6 3.5 7.5 7M12 7c2-4.5 6-3.5 4.5 0"/></svg></span>
           <h3 data-lang="de">Gutscheine</h3><h3 data-lang="en">Gift vouchers</h3>
           <p data-lang="de">Online-Gutscheine rund um die Uhr und Gutscheinkarten im Studio, mit Restwert-Verwaltung.</p>
           <p data-lang="en">Online vouchers around the clock and gift cards in the studio, with balance tracking.</p></div>
-        <div class="card"><span class="num">4</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><rect x="9.5" y="7" width="5" height="5" rx=".5"/><path d="M11 18.5h2"/></svg></span>
           <h3 data-lang="de">Check-in &amp; Abhol-App</h3><h3 data-lang="en">Check-in &amp; pickup app</h3>
           <p data-lang="de">QR-Check-in am Tisch, Foto der bemalten Stücke, Brennofen-Status und Abhol-Nachricht an den Gast.</p>
           <p data-lang="en">QR check-in at the table, a photo of every painted piece, kiln status and a pickup message to the guest.</p></div>
-        <div class="card"><span class="num">5</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10V3h10v7"/><path d="M9.5 6h5"/><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 14h2M11 14h2M15 14h2M7 17h10"/></svg></span>
           <h3 data-lang="de">Kassensystem</h3><h3 data-lang="en">Point of sale</h3>
           <p data-lang="de">Touch-Kasse mit integriertem Scanner und Bondrucker. Cloud-TSE für Deutschland, TWINT für die Schweiz.</p>
           <p data-lang="en">Touch till with built-in scanner and receipt printer. Cloud TSE for Germany, TWINT for Switzerland.</p></div>
-        <div class="card"><span class="num">6</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 21h18"/><path d="M5 12V7h4v5M11 12V8.5h4V12M6 21v-5h4v5M13 21v-4h5v4"/></svg></span>
           <h3 data-lang="de">Lager</h3><h3 data-lang="en">Inventory</h3>
           <p data-lang="de">Rohlinge und Glasuren in Echtzeit, automatisch abgebucht bei jedem Verkauf.</p>
           <p data-lang="en">Bisque and glazes in real time, deducted automatically with every sale.</p></div>
-        <div class="card"><span class="num">7</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6c3-2 6-2 9 0 3-2 6-2 9 0v13c-3-2-6-2-9 0-3-2-6-2-9 0zM12 6v13"/></svg></span>
           <h3 data-lang="de">Lieferantenkatalog</h3><h3 data-lang="en">Supplier catalogue</h3>
           <p data-lang="de">Kataloge der Großhändler mit Fotos und Preisen, Nachbestellung mit einem Klick.</p>
           <p data-lang="en">Wholesaler catalogues with photos and prices, reorder in one click.</p></div>
-        <div class="card"><span class="num">8</span>
+        <div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 3v18h17"/><path d="M8 17v-4M12.5 17V9M17 17V6"/></svg></span>
           <h3 data-lang="de">Buchhaltungs-Export</h3><h3 data-lang="en">Accounting export</h3>
           <p data-lang="de">Tagesabschlüsse und Kassenbuch automatisch, Export für DATEV und Bexio.</p>
           <p data-lang="en">Daily closings and cash book done automatically, export for DATEV and Bexio.</p></div>
@@ -200,21 +387,69 @@
 
   <section class="flow">
     <div class="wrap">
+      <span class="kicker" data-lang="de">Ein Besuch im Studio</span>
+      <span class="kicker" data-lang="en">A studio visit</span>
       <h2 data-lang="de">Vom Rohling bis zur Abholung</h2>
       <h2 data-lang="en">From bisque to pickup</h2>
       <p class="section-lead" data-lang="de">So läuft ein Besuch im Studio, ohne einen einzigen Zettel.</p>
       <p class="section-lead" data-lang="en">How a studio visit runs, without a single paper ticket.</p>
       <ol class="steps">
-        <li><strong data-lang="de">Check-in am Tisch</strong><strong data-lang="en">Check in at the table</strong>
+        <li class="reveal">
+          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+            <ellipse cx="78" cy="108" rx="44" ry="6" fill="#e4d9cb"/>
+            <path d="M108 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#efe3d3" stroke="#d9c7b0" stroke-width="2"/>
+            <path d="M44 40h64v48c0 18-17 18-17 18H61s-17 0-17-18z" fill="#efe3d3" stroke="#d9c7b0" stroke-width="2"/>
+            <ellipse cx="76" cy="40" rx="32" ry="7" fill="#e6d7c3" stroke="#d9c7b0" stroke-width="2"/>
+            <g transform="translate(128 18)">
+              <rect width="38" height="38" rx="5" fill="#fff" stroke="#23272b" stroke-width="2"/>
+              <g fill="#23272b"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="23" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="23" width="10" height="10" rx="1.5"/><rect x="24" y="24" width="4" height="4"/><rect x="29" y="29" width="4" height="4"/><rect x="18" y="18" width="3" height="3"/><rect x="29" y="22" width="3" height="3"/></g>
+              <g fill="#fff"><rect x="8" y="8" width="4" height="4"/><rect x="26" y="8" width="4" height="4"/><rect x="8" y="26" width="4" height="4"/></g>
+            </g>
+          </svg>
+          <strong data-lang="de">Check-in am Tisch</strong><strong data-lang="en">Check in at the table</strong>
           <span data-lang="de">Der Gast scannt den QR-Code und meldet seine Stücke an.</span>
           <span data-lang="en">The guest scans the QR code and registers their pieces.</span></li>
-        <li><strong data-lang="de">Kasse &amp; Foto</strong><strong data-lang="en">Till &amp; photo</strong>
+        <li class="reveal">
+          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+            <path d="M120 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#e8742a"/>
+            <path d="M56 40h64v48c0 18-17 18-17 18H73s-17 0-17-18z" fill="#e8742a"/>
+            <g fill="#fff"><circle cx="72" cy="60" r="5"/><circle cx="96" cy="70" r="5"/><circle cx="80" cy="88" r="5"/><circle cx="106" cy="92" r="4"/></g>
+            <g fill="#2f8f8a"><circle cx="72" cy="60" r="2"/><circle cx="96" cy="70" r="2"/><circle cx="80" cy="88" r="2"/></g>
+            <ellipse cx="88" cy="40" rx="32" ry="7" fill="#f6c3a0"/>
+            <g fill="none" stroke="#23272b" stroke-width="3" stroke-linecap="round"><path d="M36 30V16h14M140 16h14v14M154 96v14h-14M50 110H36V96"/></g>
+            <circle cx="150" cy="6" r="0" fill="none"/>
+            <path d="M158 22l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#e2b23c"/>
+          </svg>
+          <strong data-lang="de">Kasse &amp; Foto</strong><strong data-lang="en">Till &amp; photo</strong>
           <span data-lang="de">Bezahlen, Foto der bemalten Stücke, Regalplatz zuweisen.</span>
           <span data-lang="en">Payment, a photo of the painted pieces, a shelf spot assigned.</span></li>
-        <li><strong data-lang="de">Brennofen</strong><strong data-lang="en">Kiln</strong>
+        <li class="reveal">
+          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+            <defs><radialGradient id="kilnHeat" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f39a3c"/><stop offset="1" stop-color="#c9431a"/></radialGradient></defs>
+            <g fill="none" stroke="#e8742a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M70 14q-6-6 0-12M90 14q-6-6 0-12M110 14q-6-6 0-12"/></g>
+            <rect x="42" y="20" width="96" height="92" rx="12" fill="#4a5057"/>
+            <rect x="42" y="20" width="96" height="16" rx="8" fill="#5b6168"/>
+            <rect class="kiln-glow" x="58" y="44" width="64" height="46" rx="8" fill="url(#kilnHeat)"/>
+            <path d="M74 60h22v18c0 6-5 7-5 7h-12s-5-1-5-7z" fill="#8a2e10" opacity=".55"/>
+            <path d="M96 64c8 0 8 13 0 13v-3c4 0 4-7 0-7z" fill="#8a2e10" opacity=".55"/>
+            <circle cx="128" cy="28" r="3" fill="#7ed39c"/>
+            <rect x="58" y="98" width="64" height="5" rx="2.5" fill="#5b6168"/>
+          </svg>
+          <strong data-lang="de">Brennofen</strong><strong data-lang="en">Kiln</strong>
           <span data-lang="de">Ein Tipp genügt: eingecheckt, im Ofen, abholbereit.</span>
           <span data-lang="en">One tap: checked in, in the kiln, ready for pickup.</span></li>
-        <li><strong data-lang="de">Abholung</strong><strong data-lang="en">Pickup</strong>
+        <li class="reveal">
+          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+            <ellipse cx="82" cy="108" rx="44" ry="6" fill="#e4d9cb"/>
+            <path d="M112 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#2b5fa8"/>
+            <path d="M48 40h64v48c0 18-17 18-17 18H65s-17 0-17-18z" fill="#2b5fa8"/>
+            <path d="M47 44h66v10c-4 0-4 8-8 8s-4-8-9-8-4 12-9 12-4-12-9-12-4 6-9 6-4-6-9-6-4 9-9 9-4-9-7-9z" fill="#f5eee5"/>
+            <rect x="56" y="64" width="6" height="34" rx="3" fill="#fff" opacity=".35"/>
+            <ellipse cx="80" cy="40" rx="32" ry="7" fill="#e9dccb"/>
+            <g fill="#e2b23c"><path d="M30 30l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/><path d="M128 26l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+            <g transform="translate(140 52)"><circle r="17" fill="#3a9d63"/><path d="M-8 0l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+          <strong data-lang="de">Abholung</strong><strong data-lang="en">Pickup</strong>
           <span data-lang="de">Der Gast bekommt automatisch Bescheid, mit Foto und Link zur nächsten Buchung.</span>
           <span data-lang="en">The guest is notified automatically, with a photo and a link to book again.</span></li>
       </ol>
@@ -223,6 +458,34 @@
 
   <section class="showroom">
     <div class="wrap">
+      <svg class="shelf reveal" viewBox="0 0 600 160" aria-hidden="true">
+        <!-- standing plate -->
+        <circle cx="72" cy="92" r="46" fill="#f5eee5" stroke="#e4d9cb" stroke-width="2"/>
+        <circle cx="72" cy="92" r="30" fill="none" stroke="#2b5fa8" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <circle cx="72" cy="92" r="12" fill="#e8742a"/>
+        <!-- teal mug -->
+        <path d="M196 86c18 0 18 30 0 30v-8c8 0 8-14 0-14z" fill="#2a807b"/>
+        <path d="M140 74h56v48c0 16-14 16-14 16h-28s-14 0-14-16z" fill="#2f8f8a"/>
+        <path d="M139 78h58v8c-4 0-4 6-8 6s-4-6-8-6-4 10-8 10-4-10-8-10-4 5-8 5-4-5-8-5-4 7-8 7-3-7-2-7z" fill="#f5eee5"/>
+        <ellipse cx="168" cy="74" rx="28" ry="6" fill="#e9dccb"/>
+        <!-- cobalt bowl -->
+        <path d="M232 100h116c0 30-26 38-58 38s-58-8-58-38z" fill="#2b5fa8"/>
+        <path d="M244 112q11 8 22 0t22 0 22 0 22 0" fill="none" stroke="#f5eee5" stroke-width="3"/>
+        <ellipse cx="290" cy="100" rx="58" ry="9" fill="#e9dccb"/>
+        <!-- mustard vase -->
+        <path d="M410 46c-7 0-8 7-7 15 2 13-26 30-26 59 0 12 6 18 10 18h46c4 0 10-6 10-18 0-29-28-46-26-59 1-8 0-15-7-15z" fill="#e2b23c"/>
+        <rect x="380" y="100" width="60" height="7" fill="#c9643a"/>
+        <ellipse cx="410" cy="47" rx="9" ry="3" fill="#b88a26"/>
+        <!-- terracotta cup -->
+        <path d="M478 70h44l-5 68h-34z" fill="#c9643a"/>
+        <path d="M482 92l7 8 7-8 7 8 7-8 7 8" fill="none" stroke="#fffaf3" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="500" cy="70" rx="22" ry="5" fill="#e9b394"/>
+        <!-- little heart dish -->
+        <path d="M562 138c-18-10-26-18-26-27 0-7 6-11 11-11 7 0 13 6 15 9 2-3 8-9 15-9 5 0 11 4 11 11 0 9-8 17-26 27z" fill="#f1b9a8"/>
+        <!-- shelf -->
+        <rect x="8" y="138" width="584" height="12" rx="3" fill="#c9a27e"/>
+        <rect x="8" y="148" width="584" height="4" rx="2" fill="#a9825f"/>
+      </svg>
       <h2 data-lang="de">Überzeugen Sie sich selbst</h2>
       <h2 data-lang="en">See it for yourself</h2>
       <p data-lang="de">Bisque &amp; Bytes läuft jeden Tag in unseren eigenen Keramikmal-Cafés. Besuchen Sie uns und sehen Sie das System im Einsatz.</p>
@@ -236,6 +499,13 @@
 
   <section class="contact" id="kontakt">
     <div class="wrap">
+      <svg class="mini" viewBox="0 0 84 84" aria-hidden="true">
+        <path d="M58 34c14 0 14 24 0 24v-6c7 0 7-12 0-12z" fill="#e8742a"/>
+        <path d="M18 26h40v30c0 12-11 12-11 12H29s-11 0-11-12z" fill="#e8742a"/>
+        <path d="M17 29h42v6c-3 0-3 5-6 5s-3-5-6-5-3 8-6 8-3-8-6-8-3 4-6 4-3-4-6-4-3 5-6 5z" fill="#f5eee5"/>
+        <ellipse cx="38" cy="26" rx="20" ry="4.5" fill="#f6c3a0"/>
+        <g fill="none" stroke="#cfd3d7" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M30 16q-4-4 0-8M40 16q-4-4 0-8M50 16q-4-4 0-8"/></g>
+      </svg>
       <h2 data-lang="de">Frühen Zugang sichern</h2>
       <h2 data-lang="en">Get early access</h2>
       <p data-lang="de">Wir starten mit ausgewählten Pilot-Studios. Schreiben Sie uns, wenn Ihr Studio dabei sein möchte.</p>
@@ -257,9 +527,10 @@
 
 <script>
   (function () {
+    var root = document.documentElement;
     var buttons = document.querySelectorAll('[data-set-lang]');
     function setLang(lang) {
-      document.documentElement.lang = lang;
+      root.lang = lang;
       document.title = lang === 'en'
         ? 'Bisque & Bytes – Software for ceramic studios'
         : 'Bisque & Bytes – Software für Keramikmalstudios';
@@ -272,6 +543,21 @@
     });
     var nav = (navigator.language || 'de').toLowerCase();
     if (nav.indexOf('de') !== 0) setLang('en');
+
+    // Fade sections in as they scroll into view. Without JS (or this API)
+    // everything simply stays visible.
+    if ('IntersectionObserver' in window) {
+      root.classList.add('js');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(function (el, i) {
+        el.style.transitionDelay = (i % 4) * 80 + 'ms';
+        io.observe(el);
+      });
+    }
   })();
 </script>
 </body>
