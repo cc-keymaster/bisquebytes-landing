@@ -72,10 +72,11 @@
   .note .app time { margin-left: auto; }
   .note b { display: block; font-family: var(--serif); font-size: 17px; margin-bottom: 2px; }
   .note small { display: block; color: var(--ink-soft); font-size: 13px; }
-  .note-book { right: -6%; top: -3%; transform: rotate(1.5deg); box-shadow: 6px 6px 0 var(--teal, #2f8f8a); }
-  .note-ready { left: -1%; bottom: -9%; transform: rotate(-2deg); }
-  .note-gift { right: -7%; bottom: -14%; transform: rotate(-1deg); box-shadow: 6px 6px 0 #e2b23c; }
+  .note-book { right: -6%; top: -3%; transform: translateY(var(--py, 0px)) rotate(1.5deg); box-shadow: 6px 6px 0 var(--teal, #2f8f8a); }
+  .note-ready { left: -1%; bottom: -9%; transform: translateY(var(--py, 0px)) rotate(-2deg); }
+  .note-gift { right: -7%; bottom: -14%; transform: translateY(var(--py, 0px)) rotate(-1deg); box-shadow: 6px 6px 0 #e2b23c; }
 
+  .px { will-change: transform; }
   .drip { display: block; width: 100%; height: clamp(70px, 7vw, 110px); margin-top: -1px; }
 
   section { padding: 72px 0; }
@@ -132,7 +133,7 @@
 </head>
 <body>
 
-<header>
+<header data-scope>
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="./" aria-label="Bisque &amp; Bytes">
@@ -177,6 +178,7 @@
             <radialGradient id="plateShade" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#eee2d2"/></radialGradient>
           </defs>
 
+          <g class="px" data-speed="-0.10">
           <!-- plate -->
           <circle cx="352" cy="212" r="160" fill="#000" opacity=".28"/>
           <circle cx="340" cy="198" r="160" fill="url(#plateShade)"/>
@@ -220,6 +222,8 @@
             <circle r="15" fill="#e2b23c"/><circle r="6" fill="#c9643a"/>
           </g>
 
+          </g>
+          <g class="px" data-speed="0.03">
           <!-- vase -->
           <ellipse cx="455" cy="424" rx="54" ry="9" fill="#000" opacity=".3"/>
           <path d="M455 268c-10 0-12 10-10 22 3 18-37 42-37 84 0 30 23 50 47 50s47-20 47-50c0-42-40-66-37-84 2-12 0-22-10-22z" fill="#e2b23c"/>
@@ -231,6 +235,8 @@
           </g>
           <ellipse cx="455" cy="270" rx="13" ry="4" fill="#b88a26"/>
 
+          </g>
+          <g class="px" data-speed="0.08">
           <!-- mug -->
           <ellipse cx="200" cy="414" rx="100" ry="12" fill="#000" opacity=".3"/>
           <path d="M268 286c48 0 48 78 0 78v-18c24 0 24-42 0-42z" fill="#2a807b"/>
@@ -244,6 +250,8 @@
           <ellipse cx="195" cy="250" rx="75" ry="13" fill="#e9dccb"/>
           <ellipse cx="195" cy="251" rx="65" ry="9" fill="#3b2a20" opacity=".55"/>
 
+          </g>
+          <g class="px" data-speed="0.16">
           <!-- brush -->
           <g transform="translate(36 86) rotate(32)">
             <rect x="0" y="-6" width="122" height="12" rx="6" fill="#a8714a"/>
@@ -256,19 +264,20 @@
           <rect x="232" y="146" width="9" height="9" fill="#e2b23c"/>
           <rect x="248" y="130" width="7" height="7" fill="#2f8f8a"/>
           <rect x="260" y="116" width="5" height="5" fill="#e8742a" opacity=".7"/>
+          </g>
         </svg>
 
-        <div class="note note-book">
+        <div class="note note-book px" data-speed="0.22" data-var>
           <span class="app"><i></i>Bisque &amp; Bytes<time data-lang="de">jetzt</time><time data-lang="en">now</time></span>
           <b data-lang="de">Neue Buchung</b><b data-lang="en">New booking</b>
           <small data-lang="de">Sa 14:00 · Geburtstag · 8 Plätze</small><small data-lang="en">Sat 2 pm · Birthday · 8 seats</small>
         </div>
-        <div class="note note-ready">
+        <div class="note note-ready px" data-speed="0.30" data-var>
           <span class="app"><i></i>Bisque &amp; Bytes<time data-lang="de">vor 2 Min.</time><time data-lang="en">2 min ago</time></span>
           <b data-lang="de">Abholbereit</b><b data-lang="en">Ready for pickup</b>
           <small data-lang="de">Ihre Tasse ist gebrannt und wartet in Regal B3.</small><small data-lang="en">Your mug is fired and waiting on shelf B3.</small>
         </div>
-        <div class="note note-gift">
+        <div class="note note-gift px" data-speed="0.14" data-var>
           <span class="app"><i></i>Bisque &amp; Bytes<time>22:41</time></span>
           <b data-lang="de">Gutschein verkauft</b><b data-lang="en">Gift voucher sold</b>
           <small data-lang="de">€ 50 · online, während das Studio geschlossen war</small><small data-lang="en">€50 · online, while the studio was closed</small>
@@ -280,7 +289,7 @@
 <svg class="drip" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#23272b" d="M0 0H1440V14C1420 14 1416 56 1402 56S1388 14 1366 14H1230C1212 14 1212 84 1197 84S1182 14 1164 14H1010C996 14 996 42 986 42S976 14 962 14H760C740 14 742 72 726 72S710 14 690 14H520C506 14 506 48 496 48S486 14 472 14H300C282 14 282 94 266 94S250 14 230 14H110C96 14 96 46 88 46S80 14 68 14H0Z"/></svg>
 
 <main>
-  <section>
+  <section data-scope>
     <div class="wrap">
       <h2 data-lang="de">Alles, was Ihr Studio braucht</h2>
       <h2 data-lang="en">Everything your studio needs</h2>
@@ -324,7 +333,7 @@
     </div>
   </section>
 
-  <section class="flow">
+  <section class="flow" data-scope>
     <div class="wrap">
       <h2 data-lang="de">Vom Rohling bis zur Abholung</h2>
       <h2 data-lang="en">From bisque to pickup</h2>
@@ -332,7 +341,7 @@
       <p class="section-lead" data-lang="en">How a studio visit runs, without a single paper ticket.</p>
       <ol class="steps">
         <li>
-          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="step-art px" data-speed="-0.06" data-up viewBox="0 0 180 120" aria-hidden="true">
             <ellipse cx="78" cy="108" rx="44" ry="6" fill="#e4d9cb"/>
             <path d="M108 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#efe3d3" stroke="#d9c7b0" stroke-width="2"/>
             <path d="M44 40h64v48c0 18-17 18-17 18H61s-17 0-17-18z" fill="#efe3d3" stroke="#d9c7b0" stroke-width="2"/>
@@ -347,7 +356,7 @@
           <span data-lang="de">Der Gast scannt den QR-Code und meldet seine Stücke an.</span>
           <span data-lang="en">The guest scans the QR code and registers their pieces.</span></li>
         <li>
-          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="step-art px" data-speed="-0.12" data-up viewBox="0 0 180 120" aria-hidden="true">
             <path d="M120 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#e8742a"/>
             <path d="M56 40h64v48c0 18-17 18-17 18H73s-17 0-17-18z" fill="#e8742a"/>
             <g fill="#fff"><circle cx="72" cy="60" r="5"/><circle cx="96" cy="70" r="5"/><circle cx="80" cy="88" r="5"/><circle cx="106" cy="92" r="4"/></g>
@@ -361,7 +370,7 @@
           <span data-lang="de">Bezahlen, Foto der bemalten Stücke, Regalplatz zuweisen.</span>
           <span data-lang="en">Payment, a photo of the painted pieces, a shelf spot assigned.</span></li>
         <li>
-          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="step-art px" data-speed="-0.06" data-up viewBox="0 0 180 120" aria-hidden="true">
             <defs><radialGradient id="kilnHeat" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f39a3c"/><stop offset="1" stop-color="#c9431a"/></radialGradient></defs>
             <g fill="none" stroke="#e8742a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M70 14q-6-6 0-12M90 14q-6-6 0-12M110 14q-6-6 0-12"/></g>
             <rect x="42" y="20" width="96" height="92" rx="12" fill="#4a5057"/>
@@ -376,7 +385,7 @@
           <span data-lang="de">Ein Tipp genügt: eingecheckt, im Ofen, abholbereit.</span>
           <span data-lang="en">One tap: checked in, in the kiln, ready for pickup.</span></li>
         <li>
-          <svg class="step-art" viewBox="0 0 180 120" aria-hidden="true">
+          <svg class="step-art px" data-speed="-0.12" data-up viewBox="0 0 180 120" aria-hidden="true">
             <ellipse cx="82" cy="108" rx="44" ry="6" fill="#e4d9cb"/>
             <path d="M112 50c22 0 22 36 0 36v-9c11 0 11-18 0-18z" fill="#2b5fa8"/>
             <path d="M48 40h64v48c0 18-17 18-17 18H65s-17 0-17-18z" fill="#2b5fa8"/>
@@ -393,9 +402,9 @@
     </div>
   </section>
 
-  <section class="showroom">
+  <section class="showroom" data-scope>
     <div class="wrap">
-      <svg class="shelf" viewBox="0 0 600 160" aria-hidden="true">
+      <svg class="shelf px" data-speed="-0.12" data-up viewBox="0 0 600 160" aria-hidden="true">
         <!-- standing plate -->
         <circle cx="72" cy="92" r="46" fill="#f5eee5" stroke="#e4d9cb" stroke-width="2"/>
         <circle cx="72" cy="92" r="30" fill="none" stroke="#2b5fa8" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
@@ -432,9 +441,9 @@
     </div>
   </section>
 
-  <section class="contact" id="kontakt">
+  <section class="contact" id="kontakt" data-scope>
     <div class="wrap">
-      <svg class="mini" viewBox="0 0 84 84" aria-hidden="true">
+      <svg class="mini px" data-speed="-0.07" data-up viewBox="0 0 84 84" aria-hidden="true">
         <path d="M58 34c14 0 14 24 0 24v-6c7 0 7-12 0-12z" fill="#e8742a"/>
         <path d="M18 26h40v30c0 12-11 12-11 12H29s-11 0-11-12z" fill="#e8742a"/>
         <path d="M17 29h42v6c-3 0-3 5-6 5s-3-5-6-5-3 8-6 8-3-8-6-8-3 4-6 4-3-4-6-4-3 5-6 5z" fill="#f5eee5"/>
@@ -479,6 +488,35 @@
     var nav = (navigator.language || 'de').toLowerCase();
     if (nav.indexOf('de') !== 0) setLang('en');
 
+
+    // Parallax: each .px layer moves at its own speed relative to how far
+    // its section is from the middle of the screen. Off when the visitor
+    // prefers reduced motion.
+    var layers = [].slice.call(document.querySelectorAll('.px'));
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (layers.length && !still) {
+      var ticking = false;
+      var update = function () {
+        var mid = window.innerHeight / 2;
+        layers.forEach(function (el) {
+          var scope = el.closest('[data-scope]') || el.parentNode;
+          var r = scope.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+          var y = ((r.top + r.height / 2) - mid) * parseFloat(el.getAttribute('data-speed'));
+          // Drawings that sit above text only rise, so they never run into it.
+          if (el.hasAttribute('data-up')) y = Math.min(0, y);
+          y = Math.round(y * 10) / 10;
+          if (el.hasAttribute('data-var')) el.style.setProperty('--py', y + 'px');
+          else el.style.transform = 'translateY(' + y + 'px)';
+        });
+        ticking = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
   })();
 </script>
 </body>
