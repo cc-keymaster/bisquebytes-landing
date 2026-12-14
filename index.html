@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bisque &amp; Bytes – Studio-Management &amp; Kassensoftware für kreative Studios</title>
-<meta name="description" content="Bisque &amp; Bytes – Powering creativity. Die All-in-One-Software für Studio-Management und Kasse in kreativen Studios: Buchung, Gutscheine, Kasse, Abhol-App, Lager und Lieferantenkatalog in einem System. Bald verfügbar.">
+<meta name="description" content="Bisque &amp; Bytes – Powering creativity. Die All-in-One-Software für Studio-Management und Kasse in kreativen Studios: Finance Flow, Goods Flow, Communication Flow und People Flow in einem System. Bald verfügbar.">
 <meta name="theme-color" content="#22106a">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -178,6 +178,35 @@
   .step-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .showroom { border-top: 1px solid var(--line); }
 
+  .flows { padding: 88px 0 96px; }
+  .kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--brand); font-size: 13px; font-weight: 600;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dark); }
+  .kicker::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+  .flowrow { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
+  .flowrow:last-child { border-bottom: 1px solid var(--line); }
+  .flow-head { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
+  .flow-ico { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--indigo); color: var(--gold-light); }
+  .flow-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .flow-num { font-family: var(--brand); font-size: 12px; letter-spacing: .2em; color: var(--gold-dark); font-weight: 600; align-self: end; }
+  .flow-head h3 { margin: 0; font-family: var(--brand); font-size: 22px; color: var(--indigo); align-self: start; text-transform: uppercase; letter-spacing: .06em; }
+  .flow-head p { grid-column: 1 / -1; margin: 12px 0 0; color: var(--ink-soft); font-size: 15.5px; }
+  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); counter-reset: t; }
+  .track li { position: relative; padding: 30px 10px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink); font-weight: 500; }
+  .track li::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), #e8d690); }
+  .track li:last-child::before { right: auto; width: 20px; }
+  .track li::after { content: ""; position: absolute; top: 3px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); box-sizing: border-box; }
+  .track li:last-child::after { background: var(--gold); }
+  @media (max-width: 900px) {
+    .flowrow { grid-template-columns: 1fr; gap: 22px; }
+  }
+  @media (max-width: 640px) {
+    .track { grid-template-columns: 1fr; }
+    .track li { padding: 0 0 18px 30px; }
+    .track li::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--gold), #e8d690); }
+    .track li:last-child::before { display: none; }
+    .track li::after { top: 2px; }
+  }
   .hero > * { min-width: 0; }
   @media (max-width: 600px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -189,7 +218,8 @@
   [data-lang="en"] { display: none !important; }
   html[lang="en"] [data-lang="de"] { display: none !important; }
   html[lang="en"] [data-lang="en"] { display: revert !important; }
-  html[lang="en"] .steps [data-lang="en"], html[lang="en"] .note b[data-lang="en"], html[lang="en"] .note small[data-lang="en"], html[lang="en"] .kpis span[data-lang="en"] { display: block !important; }
+  html[lang="en"] .kicker[data-lang="en"] { display: inline-flex !important; }
+  html[lang="en"] .steps [data-lang="en"], html[lang="en"] .note b[data-lang="en"], html[lang="en"] .note small[data-lang="en"], html[lang="en"] .kpis span[data-lang="en"], html[lang="en"] .flow-head p[data-lang="en"] { display: block !important; }
 </style>
 </head>
 <body>
@@ -216,8 +246,8 @@
         <p class="tagline" data-lang="de">Die All-in-One-Software für Studio-Management und Kasse in kreativen Studios.</p>
         <p class="tagline" data-lang="en">The all-in-one studio management &amp; POS software for creative spaces.</p>
 
-        <p class="lead" data-lang="de">Buchung, Gutscheine, Kasse, Brennofen-Status, Abholung, Lager und Nachbestellung beim Großhändler: ein professionelles System nach Industriestandard, statt Zettelwirtschaft und fünf einzelner Tools.</p>
-        <p class="lead" data-lang="en">Bookings, vouchers, till, kiln status, pickup, inventory and wholesale reordering: one professional, industry-standard system instead of paper tickets and five separate tools.</p>
+        <p class="lead" data-lang="de">Finance Flow, Goods Flow, Communication Flow und People Flow: die vier Bewegungen Ihres Studios in einem professionellen System nach Industriestandard.</p>
+        <p class="lead" data-lang="en">Finance flow, goods flow, communication flow and people flow: the four movements of your studio in one professional, industry-standard system.</p>
 
         <a class="cta" href="#kontakt" data-lang="de">Frühen Zugang anfragen</a>
         <a class="cta" href="#kontakt" data-lang="en">Request early access</a>
@@ -231,10 +261,10 @@
             <span class="dv-date" data-lang="de">Sa, 14. Dez.</span><span class="dv-date" data-lang="en">Sat, 14 Dec</span>
           </div>
           <div class="kpis">
-            <div><b>24</b><span data-lang="de">Buchungen</span><span data-lang="en">Bookings</span></div>
-            <div><b>€ 1.842</b><span data-lang="de">Umsatz</span><span data-lang="en">Revenue</span></div>
-            <div><b>37</b><span data-lang="de">Im Brennofen</span><span data-lang="en">In the kiln</span></div>
-            <div><b>12</b><span data-lang="de">Abholbereit</span><span data-lang="en">Ready</span></div>
+            <div><b>€ 1.842</b><span data-lang="de">Finance · Umsatz</span><span data-lang="en">Finance · revenue</span></div>
+            <div><b>37</b><span data-lang="de">Goods · im Ofen</span><span data-lang="en">Goods · in the kiln</span></div>
+            <div><b>58</b><span data-lang="de">Communication · Nachrichten</span><span data-lang="en">Communication · messages</span></div>
+            <div><b>24</b><span data-lang="de">People · Gäste</span><span data-lang="en">People · guests</span></div>
           </div>
           <div class="dv-chart" aria-hidden="true">
             <i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:86%"></i><i class="now" style="height:72%"></i>
@@ -268,77 +298,73 @@
 
 
 <main>
-  <section data-scope>
+  <section class="flows" data-scope>
     <div class="wrap">
-      <h2 data-lang="de">Alles, was Ihr Studio braucht</h2>
-      <h2 data-lang="en">Everything your studio needs</h2>
-      <p class="section-lead" data-lang="de">Acht Bausteine, die zusammenarbeiten. Für kreative Studios in Deutschland und der Schweiz.</p>
-      <p class="section-lead" data-lang="en">Eight modules that work together. For creative studios in Germany and Switzerland.</p>
-
-      <div class="grid">
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/><path d="M7 13h6M7 16h10"/></svg></span>
-          <h3 data-lang="de">Studio-Website</h3><h3 data-lang="en">Studio website</h3>
-          <p data-lang="de">Moderne Website mit Galerie, Preisen und Öffnungszeiten, DSGVO-konform.</p>
-          <p data-lang="en">A modern website with gallery, prices and opening hours, GDPR compliant.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg></span>
-          <h3 data-lang="de">Online-Buchung</h3><h3 data-lang="en">Online booking</h3>
-          <p data-lang="de">Tischreservierungen, Kindergeburtstage und Gruppen mit automatischer Erinnerung.</p>
-          <p data-lang="en">Table reservations, kids' parties and groups, with automatic reminders.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M2 7h20v3H2zM12 7v14M12 7C10 2.5 6 3.5 7.5 7M12 7c2-4.5 6-3.5 4.5 0"/></svg></span>
-          <h3 data-lang="de">Gutscheine</h3><h3 data-lang="en">Gift vouchers</h3>
-          <p data-lang="de">Online-Gutscheine rund um die Uhr und Gutscheinkarten im Studio, mit Restwert-Verwaltung.</p>
-          <p data-lang="en">Online vouchers around the clock and gift cards in the studio, with balance tracking.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><rect x="9.5" y="7" width="5" height="5" rx=".5"/><path d="M11 18.5h2"/></svg></span>
-          <h3 data-lang="de">Check-in &amp; Abhol-App</h3><h3 data-lang="en">Check-in &amp; pickup app</h3>
-          <p data-lang="de">QR-Check-in am Tisch, Foto der bemalten Stücke, Brennofen-Status und Abhol-Nachricht an den Gast.</p>
-          <p data-lang="en">QR check-in at the table, a photo of every painted piece, kiln status and a pickup message to the guest.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10V3h10v7"/><path d="M9.5 6h5"/><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 14h2M11 14h2M15 14h2M7 17h10"/></svg></span>
-          <h3 data-lang="de">Kassensystem</h3><h3 data-lang="en">Point of sale</h3>
-          <p data-lang="de">Touch-Kasse mit integriertem Scanner und Bondrucker. Cloud-TSE für Deutschland, TWINT für die Schweiz.</p>
-          <p data-lang="en">Touch till with built-in scanner and receipt printer. Cloud TSE for Germany, TWINT for Switzerland.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 21h18"/><path d="M5 12V7h4v5M11 12V8.5h4V12M6 21v-5h4v5M13 21v-4h5v4"/></svg></span>
-          <h3 data-lang="de">Lager</h3><h3 data-lang="en">Inventory</h3>
-          <p data-lang="de">Rohlinge und Glasuren in Echtzeit, automatisch abgebucht bei jedem Verkauf.</p>
-          <p data-lang="en">Bisque and glazes in real time, deducted automatically with every sale.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6c3-2 6-2 9 0 3-2 6-2 9 0v13c-3-2-6-2-9 0-3-2-6-2-9 0zM12 6v13"/></svg></span>
-          <h3 data-lang="de">Lieferantenkatalog</h3><h3 data-lang="en">Supplier catalogue</h3>
-          <p data-lang="de">Kataloge der Großhändler mit Fotos und Preisen, Nachbestellung mit einem Klick.</p>
-          <p data-lang="en">Wholesaler catalogues with photos and prices, reorder in one click.</p></div>
-        <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 3v18h17"/><path d="M8 17v-4M12.5 17V9M17 17V6"/></svg></span>
-          <h3 data-lang="de">Buchhaltungs-Export</h3><h3 data-lang="en">Accounting export</h3>
-          <p data-lang="de">Tagesabschlüsse und Kassenbuch automatisch, Export für DATEV und Bexio.</p>
-          <p data-lang="en">Daily closings and cash book done automatically, export for DATEV and Bexio.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="flow" data-scope>
-    <div class="wrap">
-      <h2 data-lang="de">Vom Rohling bis zur Abholung</h2>
-      <h2 data-lang="en">From bisque to pickup</h2>
-      <p class="section-lead" data-lang="de">So läuft ein Besuch im Studio, ohne einen einzigen Zettel.</p>
-      <p class="section-lead" data-lang="en">How a studio visit runs, without a single paper ticket.</p>
-      <ol class="steps">
-        <li>
-          <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h1M19 14v1"/></svg></span>
-          <strong data-lang="de">Check-in am Tisch</strong><strong data-lang="en">Check in at the table</strong>
-          <span data-lang="de">Der Gast scannt den QR-Code und meldet seine Stücke an.</span>
-          <span data-lang="en">The guest scans the QR code and registers their pieces.</span></li>
-        <li>
-          <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
-          <strong data-lang="de">Kasse &amp; Foto</strong><strong data-lang="en">Till &amp; photo</strong>
-          <span data-lang="de">Bezahlen, Foto der bemalten Stücke, Regalplatz zuweisen.</span>
-          <span data-lang="en">Payment, a photo of the painted pieces, a shelf spot assigned.</span></li>
-        <li>
-          <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5.5.3 2 1.3 3 2.3 3.5C10.5 9 11 6 12 3z"/></svg></span>
-          <strong data-lang="de">Brennofen</strong><strong data-lang="en">Kiln</strong>
-          <span data-lang="de">Ein Tipp genügt: eingecheckt, im Ofen, abholbereit.</span>
-          <span data-lang="en">One tap: checked in, in the kiln, ready for pickup.</span></li>
-        <li>
-          <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
-          <strong data-lang="de">Abholung</strong><strong data-lang="en">Pickup</strong>
-          <span data-lang="de">Der Gast bekommt automatisch Bescheid, mit Foto und Link zur nächsten Buchung.</span>
-          <span data-lang="en">The guest is notified automatically, with a photo and a link to book again.</span></li>
-      </ol>
+      <p class="kicker" data-lang="de">Ein System. Vier Flows.</p><p class="kicker" data-lang="en">One system. Four flows.</p>
+      <h2 data-lang="de">Alles, was in einem Studio fließt</h2>
+      <h2 data-lang="en">Everything that flows through a studio</h2>
+      <p class="section-lead" data-lang="de">Jedes kreative Studio lebt von vier Bewegungen: Geld, Ware, Kommunikation und Menschen. Bisque &amp; Bytes steuert alle vier in einem System, vom ersten bis zum letzten Schritt.</p>
+      <p class="section-lead" data-lang="en">Every creative studio runs on four movements: money, goods, communication and people. Bisque &amp; Bytes manages all four in one system, from the first step to the last.</p>
+      <article class="flowrow">
+        <div class="flow-head">
+          <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <span class="flow-num">01</span>
+          <h3>Finance Flow</h3>
+          <p data-lang="de">Jeder Euro und Franken, vom ersten Klick bis in die Buchhaltung.</p><p data-lang="en">Every euro and franc, from the first click to the accountant.</p>
+        </div>
+        <ol class="track">
+            <li><span data-lang="de">Anzahlung bei der Buchung</span><span data-lang="en">Deposit at booking</span></li>
+            <li><span data-lang="de">Kasse, Karte &amp; TWINT</span><span data-lang="en">Till, card &amp; TWINT</span></li>
+            <li><span data-lang="de">Gutscheine &amp; Restwerte</span><span data-lang="en">Vouchers &amp; balances</span></li>
+            <li><span data-lang="de">Tagesabschluss</span><span data-lang="en">Daily closing</span></li>
+            <li><span data-lang="de">Export an die Buchhaltung</span><span data-lang="en">Export to accounting</span></li>
+        </ol>
+      </article>
+      <article class="flowrow">
+        <div class="flow-head">
+          <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+          <span class="flow-num">02</span>
+          <h3>Goods Flow</h3>
+          <p data-lang="de">Jeder Rohling, vom Großhändler bis zurück in die Hände des Gastes.</p><p data-lang="en">Every piece of bisque, from the wholesaler back into the guest’s hands.</p>
+        </div>
+        <ol class="track">
+            <li><span data-lang="de">Bestellung beim Großhändler</span><span data-lang="en">Order from the wholesaler</span></li>
+            <li><span data-lang="de">Wareneingang &amp; Lager</span><span data-lang="en">Goods in &amp; stock</span></li>
+            <li><span data-lang="de">Verkauf am Tisch</span><span data-lang="en">Sold at the table</span></li>
+            <li><span data-lang="de">Brennofen</span><span data-lang="en">Kiln</span></li>
+            <li><span data-lang="de">Regal &amp; Abholung</span><span data-lang="en">Shelf &amp; pickup</span></li>
+        </ol>
+      </article>
+      <article class="flowrow">
+        <div class="flow-head">
+          <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+          <span class="flow-num">03</span>
+          <h3>Communication Flow</h3>
+          <p data-lang="de">Die richtige Nachricht zur richtigen Zeit, automatisch.</p><p data-lang="en">The right message at the right moment, automatically.</p>
+        </div>
+        <ol class="track">
+            <li><span data-lang="de">Buchungsbestätigung</span><span data-lang="en">Booking confirmation</span></li>
+            <li><span data-lang="de">Erinnerung</span><span data-lang="en">Reminder</span></li>
+            <li><span data-lang="de">„Abholbereit“ mit Foto</span><span data-lang="en">“Ready for pickup” with photo</span></li>
+            <li><span data-lang="de">Gutschein &amp; Geburtstag</span><span data-lang="en">Voucher &amp; birthday</span></li>
+            <li><span data-lang="de">Newsletter</span><span data-lang="en">Newsletter</span></li>
+        </ol>
+      </article>
+      <article class="flowrow">
+        <div class="flow-head">
+          <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/></svg></span>
+          <span class="flow-num">04</span>
+          <h3>People Flow</h3>
+          <p data-lang="de">Jeder Gast, vom ersten Besuch auf der Website bis zum Stammgast.</p><p data-lang="en">Every guest, from the first website visit to regular.</p>
+        </div>
+        <ol class="track">
+            <li><span data-lang="de">Entdecken</span><span data-lang="en">Discover</span></li>
+            <li><span data-lang="de">Buchen</span><span data-lang="en">Book</span></li>
+            <li><span data-lang="de">Einchecken</span><span data-lang="en">Check in</span></li>
+            <li><span data-lang="de">Malen &amp; gestalten</span><span data-lang="en">Paint &amp; create</span></li>
+            <li><span data-lang="de">Wiederkommen</span><span data-lang="en">Come back</span></li>
+        </ol>
+      </article>
     </div>
   </section>
   <section class="showroom" data-scope>
