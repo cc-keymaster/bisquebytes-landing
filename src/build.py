@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = (ROOT / "src/mark.svg").read_text()
-V = "1"  # raise when site.css or site.js changes, so browsers fetch the new file
+V = "2"  # raise when site.css or site.js changes, so browsers fetch the new file
 MAIL = "hallo@bisquebytes.pro"
 
 
@@ -55,7 +55,7 @@ FLOWS = [
      [("Buchung &amp; Gutscheinkauf in der App", "Booking &amp; voucher purchase in the app"),
       ("Gutschein- &amp; Geschenk-Übertrag per App", "Vouchers &amp; gifts passed on in the app"),
       ("Kasse vor Ort (Karte, Mobile &amp; Bar)", "Till on site (card, mobile &amp; cash)"),
-      ("Rechtssicherer Tagesabschluss", "Compliant daily closing"),
+      ("Tagesabschluss", "Daily closing"),
       ("Automatisierte Buchhaltung &amp; Export", "Automated accounting &amp; export")]),
     ("box", ("Waren- &amp; Prozess-Fluss", "Goods &amp; Process Flow"),
      ("Jedes Material &amp; Kunstwerk – vom Grosshändler-Katalog bis zur Scan-Übergabe.", "Every material and artwork, from the wholesaler’s catalogue to the scan at handover."),
@@ -215,6 +215,7 @@ def page(fn, title, title_en, desc, kicker, h1, lead, actions, art, main):
     <span>© 2026 Bisque &amp; Bytes</span>
     <nav aria-label="Footer">
 {foot}
+      <a href="impressum.html">{t("Impressum", "Legal notice")}</a>
       <a href="datenschutz.html">{t("Datenschutz", "Privacy")}</a>
     </nav>
   </div>
@@ -357,10 +358,16 @@ page("kreativstudios.html",
                t("Vom ersten Klick Ihres Gastes bis zur Nachbestellung beim Grosshändler greift alles ineinander.",
                  "From your guest’s first click to the reorder at the wholesaler, everything works together."),
                "\n".join(flow(i) for i in range(4)), sid="flows")
-     + section(t("Ein System. Ein klares Angebot.", "One system. One clear offer."), "",
+     + section(t("Ein System. Ein klarer Preis.", "One system. One clear price."), "",
                f"""      <div class="offer">
-        <p class="section-lead">{t("Voller Funktionsumfang für Ihr Studio, ohne Paket-Dschungel: ein einmaliges Onboarding mit Einrichtung, Katalog und Team-Schulung, danach ein fester Monatspreis für alle vier Flüsse. Ihr Angebot besprechen wir in der persönlichen Demo.",
-                                         "The full feature set for your studio, without a jungle of packages: one onboarding with setup, catalogue and team training, then a fixed monthly price for all four flows. We go through your offer in a personal demo.")}</p>
+        <div>
+          <p class="section-lead">{t("Voller Funktionsumfang für Ihr Studio, ohne Paket-Dschungel.", "The full feature set for your studio, without a jungle of packages.")}</p>
+          <dl class="prices">
+            <div><dt>{t("Laufender Betrieb", "Monthly price")}</dt><dd><b>{t("199 €", "€199")}</b> {t("pro Monat", "per month")}</dd><dd>{t("Alle vier Flüsse inklusive", "All four flows included")}</dd></div>
+            <div><dt>{t("Einmaliges Onboarding", "One-off onboarding")}</dt><dd><b>{t("1.250 €", "€1,250")}</b></dd><dd>{t("Einrichtung, Grosshändler-Katalog und Team-Start", "Setup, wholesaler catalogue and team start")}</dd></div>
+          </dl>
+          <p class="fine">{t("Nettopreise für gewerbliche Kunden.", "Net prices for business customers.")}</p>
+        </div>
         """ + ticks([
                    t("Gäste- &amp; Studio-App mit QR-Laufzettel für den Brennprozess", "Guest &amp; studio app with QR tags for the kiln process"),
                    t("Buchungssystem und Gutscheine zum Verschenken", "Booking system and vouchers to give away"),
