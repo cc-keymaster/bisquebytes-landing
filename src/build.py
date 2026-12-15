@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = (ROOT / "src/mark.svg").read_text()
-V = "2"  # raise when site.css or site.js changes, so browsers fetch the new file
+V = "3"  # raise when site.css or site.js changes, so browsers fetch the new file
 MAIL = "hallo@bisquebytes.pro"
 
 
@@ -311,9 +311,9 @@ page("index.html",
      + link("grosshaendler.html", t("Partnerprogramm für Grosshändler", "Partner programme for wholesalers"), "more"),
      DASH,
      section(t("Ein System statt Zettelwirtschaft und Insellösungen", "One system instead of paper slips and separate tools"),
-             t("Vier Flüsse halten ein Studio am Laufen. Von der ersten Online-Reservierung über den QR-Laufzettel im Brennprozess bis zur Nachbestellung beim Grosshändler greift jeder Schritt in den nächsten.",
-               "Four flows keep a studio running. From the first online booking to the QR tag in the kiln and the reorder at the wholesaler, each step leads into the next."),
-             "\n".join(flow(i) for i in range(4)), sid="flows")
+             t("Geld, Ware, Nachrichten und Gäste: Vier Flüsse halten ein Studio am Laufen. Bisque &amp; Bytes verbindet sie, von der ersten Reservierung bis zur Nachbestellung beim Grosshändler.",
+               "Money, goods, messages and guests: four flows keep a studio running. Bisque &amp; Bytes connects them, from the first booking to the reorder at the wholesaler."),
+             "      " + link("kreativstudios.html#flows", t("Die vier Flüsse entdecken", "Discover the four flows"), "cta"), "teaser")
      + section(t("Für Studios und für ihre Lieferanten", "For studios and for their suppliers"), "",
                f"""      <div class="two">
         <div>
@@ -383,11 +383,11 @@ page("kreativstudios.html",
 # ---------------------------------------------------------------- wholesalers
 page("grosshaendler.html",
      "Für Grosshändler – Bisque &amp; Bytes", "For wholesalers – Bisque &amp; Bytes",
-     "Das Partnerprogramm für Keramik- und Kreativ-Grosshändler: Ihr Katalog im System Ihrer Kunden-Studios, Nachbestellung mit einem Klick und Umsatzbeteiligung.",
+     "Das Partnerprogramm für Keramik- und Kreativ-Grosshändler: Ihr Katalog im System Ihrer Kunden-Studios, Nachbestellung mit einem Klick und Betreuung durch uns.",
      t("Bald verfügbar · Partnerprogramm", "Coming soon · Partner programme"),
      t("Machen Sie Ihren Katalog zum Betriebssystem Ihrer Kunden-Studios.", "Make your catalogue the operating system of your customers’ studios."),
-     t("Wir hinterlegen Ihren kompletten Artikelstamm in Bisque &amp; Bytes. Braucht ein Studio Rohlinge oder Material, bestellt es mit einem Klick direkt bei Ihnen nach – und Sie verdienen an vermittelten Software-Lizenzen mit.",
-       "We load your complete product range into Bisque &amp; Bytes. When a studio needs bisque or materials, it reorders from you with one click, and you earn a share of the software licences you refer."),
+     t("Wir hinterlegen Ihren kompletten Artikelstamm in Bisque &amp; Bytes. Braucht ein Studio Rohlinge oder Material, bestellt es mit einem Klick direkt bei Ihnen nach.",
+       "We load your complete product range into Bisque &amp; Bytes. When a studio needs bisque or materials, it reorders from you with one click."),
      mail(PARTNER, t("Partnergespräch vereinbaren", "Arrange a partner call")) + f'\n          <a class="more" href="#partner">{t("Partnermodell entdecken", "See the partner model")}</a>',
      ORDER,
      section(t("Stärkere Kundenbindung, grössere Warenkörbe, kein IT-Aufwand", "Closer customers, larger baskets, no IT work"),
@@ -411,23 +411,12 @@ page("grosshaendler.html",
                    (t("Verbrauch", "Use"), t("Jeder verkaufte Rohling wird vom Bestand abgezogen.", "Every piece sold is deducted from stock.")),
                    (t("Bedarf", "Need"), t("Beim Mindestbestand entsteht ein Bestellvorschlag.", "At minimum stock the system suggests an order.")),
                    (t("Nachbestellung", "Reorder"), t("Ein Klick, und die Bestellung geht an Sie.", "One click and the order goes to you."))]), "tint")
-     + section(t("Zwei Wege zur Partnerschaft", "Two ways to become a partner"), "",
-               f"""      <div class="two">
-        <div>
-          <h3>{t("Referral-Partner: empfehlen und mitverdienen", "Referral partner: recommend and earn")}</h3>
-          <p>{t("Sie informieren Ihre Studio-Kunden über Beileger in Ihren Lieferungen, Ihren Newsletter oder Ihr B2B-Portal.", "You tell your studio customers through inserts in your deliveries, your newsletter or your B2B portal.")}</p>
-          """ + ticks([t("Kein technischer Integrationsaufwand", "No technical integration"),
-                       t("Laufende Umsatzbeteiligung auf vermittelte Studios", "Ongoing revenue share on referred studios"),
-                       t("Fertige Info-Materialien von Bisque &amp; Bytes", "Ready-made information material from Bisque &amp; Bytes")]) + f"""
-        </div>
-        <div>
-          <h3>{t("Integrations-Partner: Ihr Katalog fix im System", "Integration partner: your catalogue in the system")}</h3>
-          <p>{t("Wir hinterlegen Ihren gesamten Produktkatalog als Standard-Sortiment, mit direkter Bestellanbindung.", "We load your whole product catalogue as the standard range, with direct ordering.")}</p>
-          """ + ticks([t("Kundenbindung durch 1-Klick-Nachbestellung", "Customer loyalty through one-click reordering"),
-                       t("Weniger Fehler bei der Bestellung", "Fewer ordering mistakes"),
-                       t("Partnerkonditionen und Pilot-Programm", "Partner terms and pilot programme")]) + """
-        </div>
-      </div>""", sid="partner")
+     + section(t("Ihr Katalog fix im System", "Your catalogue in the system"), "",
+               f"""      <div class="offer">
+        <p class="section-lead">{t("Für Integrations-Partner hinterlegen wir den gesamten Produktkatalog als Standard-Sortiment, mit direkter Bestellanbindung.", "For integration partners we load the whole product catalogue as the standard range, with direct ordering.")}</p>
+        """ + ticks([t("Kundenbindung durch 1-Klick-Nachbestellung", "Customer loyalty through one-click reordering"),
+                     t("Weniger Fehler bei der Bestellung", "Fewer ordering mistakes"),
+                     t("Partnerkonditionen und Pilot-Programm", "Partner terms and pilot programme")]) + "\n      </div>", sid="partner")
      + contact(t("Werden Sie Distributionspartner", "Become a distribution partner"),
                t("In 20 Minuten besprechen wir, wie wir Ihren Katalog integrieren und gemeinsam Ihre Kunden-Studios in Deutschland und der Schweiz digitalisieren.",
                  "In 20 minutes we discuss how to integrate your catalogue and digitise your customers’ studios in Germany and Switzerland together."),

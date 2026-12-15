@@ -108,6 +108,7 @@ section { padding: 84px 0; }
 h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.18; color: var(--indigo); margin-bottom: 14px; max-width: 22em; text-wrap: balance; }
 .section-lead { color: var(--ink-soft); max-width: 41em; margin-bottom: 40px; font-size: 17.5px; }
 .tint { background: var(--bisque); }
+.teaser .section-lead { margin-bottom: 28px; }
 .strip { background: #170a4c; color: #cbc6e6; padding: 26px 0; font-size: 14.5px; }
 .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; }
 .strip b { display: block; font-family: var(--brand); color: var(--gold-light); font-size: 16px; }
