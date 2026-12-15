@@ -1,390 +1,179 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-title-en="Bisque &amp; Bytes – The operating system for creative studios &amp; wholesalers">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bisque &amp; Bytes – Studio-Management &amp; Kassensoftware für kreative Studios</title>
-<meta name="description" content="Bisque &amp; Bytes – Powering creativity. Die All-in-One-Software für Studio-Management und Kasse in kreativen Studios: Finance Flow, Goods Flow, Communication Flow und People Flow in einem System. Bald verfügbar.">
+<title>Bisque &amp; Bytes – Das Betriebssystem für Kreativstudios &amp; Grosshändler</title>
+<meta name="description" content="Buchung, Gutscheine, Kasse, Lager, Buchhaltung und Gäste-App in einer Plattform für Kreativstudios in Deutschland und der Schweiz, verbunden mit dem Grosshändler. Bald verfügbar.">
+<link rel="canonical" href="https://bisquebytes.pro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bisque &amp; Bytes – Das Betriebssystem für Kreativstudios &amp; Grosshändler">
+<meta property="og:description" content="Buchung, Gutscheine, Kasse, Lager, Buchhaltung und Gäste-App in einer Plattform für Kreativstudios in Deutschland und der Schweiz, verbunden mit dem Grosshändler. Bald verfügbar.">
+<meta property="og:url" content="https://bisquebytes.pro/">
+<meta property="og:image" content="https://bisquebytes.pro/icon-512.png">
 <meta name="theme-color" content="#22106a">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="shortcut icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
-<style>
-  :root {
-    --indigo: #22106a;
-    --indigo-2: #3a2a86;
-    --violet: #5b4bb0;
-    --gold: #d0ad5e;
-    --gold-light: #f1e39a;
-    --gold-dark: #8e6c2a;
-    --ink: #1f1550;
-    --ink-soft: #57507a;
-    --bisque: #f4eee6;
-    --paper: #fbf9f5;
-    --line: #e2dbd0;
-    --brand: "Avenir Next", Avenir, Montserrat, "Century Gothic", "URW Gothic", "TeX Gyre Adventor", Futura, "Trebuchet MS", sans-serif;
-    --gold-text: linear-gradient(90deg, #b8924a 0%, #f1e39a 48%, #c9a45a 100%);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: var(--violet); text-underline-offset: 3px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-  header { background: radial-gradient(ellipse 70% 90% at 88% 0%, #4c3c96 0%, rgba(34,16,106,0) 100%), var(--indigo); color: #fff; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-  .brand svg { width: 46px; height: 46px; }
-  .brand-text { display: flex; flex-direction: column; gap: 3px; }
-  .brand-name, .brand-claim {
-    font-family: var(--brand); text-transform: uppercase;
-    background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .brand-name { font-size: 19px; font-weight: 600; letter-spacing: .16em; line-height: 1; }
-  .brand-claim { font-size: 10px; letter-spacing: .14em; line-height: 1; }
-  .lang { font-size: 14px; font-family: var(--brand); }
-  .lang button {
-    background: none; border: 0; padding: 2px 4px; font: inherit; letter-spacing: .1em; color: #a59fd0; cursor: pointer;
-  }
-  .lang button[aria-pressed="true"] { color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
-
-  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding: 40px 0 150px; }
-  h2 { font-family: var(--brand); font-weight: 700; }
-  .lead { font-size: 17.5px; color: #cbc6e6; max-width: 34em; margin: 0 0 30px; }
-  .cta {
-    display: inline-block; background: linear-gradient(90deg, #c39d52, #ecdb92 55%, #c9a45a); color: var(--indigo);
-    text-decoration: none; font-family: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-    font-size: 14px; padding: 15px 24px; border-radius: 3px;
-  }
-  .cta:hover { filter: brightness(1.07); }
-
-  .art { position: relative; }
-  .art svg.scene { width: 100%; height: auto; display: block; }
-  .note {
-    position: absolute; width: 228px;
-    background: #fbf9f5; color: var(--ink); border-radius: 2px;
-    padding: 10px 14px 12px; font-size: 13.5px; line-height: 1.35;
-    box-shadow: 6px 6px 0 var(--gold);
-  }
-  .note .app {
-    display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding-bottom: 6px;
-    border-bottom: 1px dashed #d8d0c2; font-size: 11.5px; color: #807a98;
-    font-family: var(--brand); text-transform: uppercase; letter-spacing: .08em;
-  }
-  .note .app svg { width: 12px; height: 12px; }
-  .note .app time { margin-left: auto; text-transform: none; letter-spacing: 0; }
-  .note b { display: block; font-family: var(--brand); font-size: 16.5px; margin-bottom: 2px; }
-  .note small { display: block; color: var(--ink-soft); font-size: 13px; }
-  .note-book { right: -8%; top: -9%; transform: translateY(var(--py, 0px)) rotate(1.5deg); box-shadow: 6px 6px 0 #8c7de0; }
-  .note-ready { left: -10%; bottom: -26%; transform: translateY(var(--py, 0px)) rotate(-2deg); }
-  .note-gift { right: -7%; bottom: -30%; transform: translateY(var(--py, 0px)) rotate(-1deg); box-shadow: 6px 6px 0 var(--gold-light); }
-
-  .px { will-change: transform; }
-  .scene { overflow: visible; }
-
-  section { padding: 72px 0; }
-  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.18; margin: 0 0 10px; color: var(--indigo); }
-  .section-lead { color: var(--ink-soft); max-width: 40em; margin: 0 0 40px; font-size: 17px; }
-
-  .grid { display: grid; column-gap: 40px; row-gap: 8px; grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-  .card { border-top: 1px solid var(--line); padding: 20px 0 24px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; font-family: var(--brand); color: var(--indigo); }
-  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
-  .ico { display: block; color: var(--gold-dark); margin-bottom: 12px; }
-  .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-  .flow { background: var(--bisque); }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps strong { display: block; margin-bottom: 4px; font-size: 17px; font-family: var(--brand); color: var(--indigo); }
-  .steps strong::before { content: counter(s) ". "; color: var(--gold-dark); }
-  .steps span { color: var(--ink-soft); font-size: 15px; }
-
-  .showroom { text-align: center; }
-  .showroom p { max-width: 36em; margin: 0 auto 12px; color: var(--ink-soft); font-size: 17px; }
-  .showroom p.visit { color: var(--ink); }
-
-  .contact { background: linear-gradient(20deg, var(--indigo) 30%, #3d2c8a 100%); color: #fff; text-align: center; }
-  .contact h2 { color: #fff; }
-  .contact p { color: #cbc6e6; max-width: 34em; margin: 0 auto 20px; font-size: 17px; }
-  .contact .mini { width: 76px; height: 76px; margin: 0 auto 14px; display: block; }
-  .contact .mail { color: var(--gold-light); font-size: 20px; font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
-  .contact .mail:hover { color: #fff; }
-
-  footer { background: #170a4c; color: #9e98c6; font-size: 14px; padding: 28px 0; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer a { color: #d9d4f2; text-decoration: none; margin-left: 16px; }
-  footer a:first-child { margin-left: 0; }
-
-  @media (max-width: 880px) {
-    .hero { grid-template-columns: 1fr; padding-top: 16px; }
-    .art { max-width: 520px; margin: 56px auto 0; width: 100%; }
-    .note-book { top: 2%; }
-    .note { width: 190px; font-size: 12.5px; }
-    .note b { font-size: 15px; }
-    .note-ready { left: 0; } .note-gift { right: 0; }
-  }
-  @media (max-width: 460px) { .brand-name { font-size: 15px; letter-spacing: .12em; } .brand svg { width: 38px; height: 38px; } }
-
-  .soon {
-    display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px;
-    font-family: var(--brand); font-size: 15px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light);
-  }
-  .soon::before { content: ""; width: 36px; height: 1px; background: var(--gold); }
-  h1 {
-    font-family: var(--brand); font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
-    font-size: clamp(40px, 5.4vw, 70px); line-height: 1.04; margin: 0 0 22px;
-    background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .tagline { font-family: var(--brand); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.35; color: #fff; margin: 0 0 16px; max-width: 26em; }
-
-  .device {
-    background: #fbf9f5; border: 9px solid #120838; border-radius: 16px; padding: 16px 18px 18px;
-    box-shadow: 0 30px 60px rgba(8, 2, 40, .45); color: var(--ink); font-size: 13px;
-  }
-  .dv-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .dv-bar svg { width: 22px; height: 22px; }
-  .dv-title { font-family: var(--brand); font-weight: 700; font-size: 14px; color: var(--indigo); }
-  .dv-date { margin-left: auto; color: #807a98; font-size: 12px; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
-  .kpis div { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; }
-  .kpis b { display: block; font-family: var(--brand); font-size: 18px; color: var(--indigo); white-space: nowrap; }
-  .kpis span { display: block; font-size: 11px; color: #807a98; }
-  .dv-chart { display: flex; align-items: flex-end; gap: 8px; height: 74px; padding: 0 2px 6px; border-bottom: 1px solid var(--line); }
-  .dv-chart i { flex: 1; background: #d9d3ef; border-radius: 3px 3px 0 0; }
-  .dv-chart i.now { background: linear-gradient(180deg, #ecdb92, #c39d52); }
-  .dv-list { list-style: none; margin: 8px 0 0; padding: 0; }
-  .dv-list li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #eee8de; }
-  .dv-list li:last-child { border-bottom: 0; }
-  .dv-list time { font-weight: 700; color: var(--indigo); width: 40px; }
-  .dv-list em { margin-left: auto; font-style: normal; font-size: 12px; color: #8e6c2a; }
-  .dv-list em.ok { color: #2f8a56; }
-
-  .step-ico { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
-    border: 1.5px solid var(--gold); color: var(--indigo); margin: 0 0 16px; background: #fff; }
-  .step-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .showroom { border-top: 1px solid var(--line); }
-
-  .flows { padding: 88px 0 96px; }
-  .kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--brand); font-size: 13px; font-weight: 600;
-    letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dark); }
-  .kicker::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
-  .flowrow { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
-  .flowrow:last-child { border-bottom: 1px solid var(--line); }
-  .flow-head { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
-  .flow-ico { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
-    background: var(--indigo); color: var(--gold-light); }
-  .flow-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .flow-num { font-family: var(--brand); font-size: 12px; letter-spacing: .2em; color: var(--gold-dark); font-weight: 600; align-self: end; }
-  .flow-head h3 { margin: 0; font-family: var(--brand); font-size: 22px; color: var(--indigo); align-self: start; text-transform: uppercase; letter-spacing: .06em; }
-  .flow-head p { grid-column: 1 / -1; margin: 12px 0 0; color: var(--ink-soft); font-size: 15.5px; }
-  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); counter-reset: t; }
-  .track li { position: relative; padding: 30px 10px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink); font-weight: 500; }
-  .track li::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), #e8d690); }
-  .track li:last-child::before { right: auto; width: 20px; }
-  .track li::after { content: ""; position: absolute; top: 3px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--gold); box-sizing: border-box; }
-  .track li:last-child::after { background: var(--gold); }
-  @media (max-width: 900px) {
-    .flowrow { grid-template-columns: 1fr; gap: 22px; }
-  }
-  @media (max-width: 640px) {
-    .track { grid-template-columns: 1fr; }
-    .track li { padding: 0 0 18px 30px; }
-    .track li::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--gold), #e8d690); }
-    .track li:last-child::before { display: none; }
-    .track li::after { top: 2px; }
-  }
-  .hero > * { min-width: 0; }
-  @media (max-width: 600px) {
-    .kpis { grid-template-columns: repeat(2, 1fr); }
-    .note { display: none; }
-    .hero { padding-bottom: 72px; }
-    .device { padding: 12px 12px 14px; border-width: 7px; }
-    .dv-list li { gap: 8px; font-size: 12px; }
-  }
-  [data-lang="en"] { display: none !important; }
-  html[lang="en"] [data-lang="de"] { display: none !important; }
-  html[lang="en"] [data-lang="en"] { display: revert !important; }
-  html[lang="en"] .kicker[data-lang="en"] { display: inline-flex !important; }
-  html[lang="en"] .steps [data-lang="en"], html[lang="en"] .note b[data-lang="en"], html[lang="en"] .note small[data-lang="en"], html[lang="en"] .kpis span[data-lang="en"], html[lang="en"] .flow-head p[data-lang="en"] { display: block !important; }
-</style>
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" focusable="false"><defs><linearGradient id="bbGold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a6823a"/><stop offset=".5" stop-color="#f3e6a0"/><stop offset="1" stop-color="#a6823a"/></linearGradient><symbol id="bbMark" viewBox="-48 -48 96 96"><g fill="url(#bbGold)" stroke="url(#bbGold)" stroke-width="3" stroke-linejoin="round"><path d="M0.0 -16.0 L13.2 -43.0 L0.0 -37.5 L-13.2 -43.0Z"/><path d="M11.3 -11.3 L39.7 -21.1 L26.5 -26.5 L21.1 -39.7Z"/><path d="M16.0 -0.0 L43.0 13.2 L37.5 -0.0 L43.0 -13.2Z"/><path d="M11.3 11.3 L21.1 39.7 L26.5 26.5 L39.7 21.1Z"/><path d="M0.0 16.0 L-13.2 43.0 L0.0 37.5 L13.2 43.0Z"/><path d="M-11.3 11.3 L-39.7 21.1 L-26.5 26.5 L-21.1 39.7Z"/><path d="M-16.0 0.0 L-43.0 -13.2 L-37.5 0.0 L-43.0 13.2Z"/><path d="M-11.3 -11.3 L-21.1 -39.7 L-26.5 -26.5 L-39.7 -21.1Z"/></g><circle r="8" fill="url(#bbGold)"/></symbol></defs></svg>
-<header data-scope>
+<header>
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="./" aria-label="Bisque &amp; Bytes">
+      <a class="brand" href="index.html" data-page="index.html" aria-label="Bisque &amp; Bytes">
         <svg aria-hidden="true"><use href="#bbMark"/></svg>
         <span class="brand-text"><span class="brand-name">Bisque &amp; Bytes</span><span class="brand-claim">Powering creativity.</span></span>
       </a>
+      <nav class="nav" id="nav" aria-label="Navigation">
+        <a href="index.html" data-page="index.html" aria-current="page"><span data-lang="de">Übersicht</span><span data-lang="en">Overview</span></a>
+        <a href="kreativstudios.html" data-page="kreativstudios.html"><span data-lang="de">Für Kreativstudios</span><span data-lang="en">For studios</span></a>
+        <a href="grosshaendler.html" data-page="grosshaendler.html"><span data-lang="de">Für Grosshändler</span><span data-lang="en">For wholesalers</span></a>
+        <a href="app.html" data-page="app.html"><span data-lang="de">Die App</span><span data-lang="en">The app</span></a>
+      </nav>
       <div class="lang" role="group" aria-label="Sprache / Language">
         <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav"><span data-lang="de">Menü</span><span data-lang="en">Menu</span></button>
     </div>
-
     <div class="hero">
       <div>
-        <p class="soon"><span data-lang="de">Bald verfügbar</span><span data-lang="en">Coming soon</span></p>
-
-        <h1>Powering creativity.</h1>
-
-        <p class="tagline" data-lang="de">Die All-in-One-Software für Studio-Management und Kasse in kreativen Studios.</p>
-        <p class="tagline" data-lang="en">The all-in-one studio management &amp; POS software for creative spaces.</p>
-
-        <p class="lead" data-lang="de">Finance Flow, Goods Flow, Communication Flow und People Flow: die vier Bewegungen Ihres Studios in einem professionellen System nach Industriestandard.</p>
-        <p class="lead" data-lang="en">Finance flow, goods flow, communication flow and people flow: the four movements of your studio in one professional, industry-standard system.</p>
-
-        <a class="cta" href="#kontakt" data-lang="de">Frühen Zugang anfragen</a>
-        <a class="cta" href="#kontakt" data-lang="en">Request early access</a>
+        <p class="soon"><span data-lang="de">Bald verfügbar · Deutschland &amp; Schweiz</span><span data-lang="en">Coming soon · Germany &amp; Switzerland</span></p>
+        <h1><span data-lang="de">Das komplette Betriebssystem für Kreativstudios – direkt verbunden mit dem Grosshändler.</span><span data-lang="en">The complete operating system for creative studios, connected directly to the wholesaler.</span></h1>
+        <p class="lead"><span data-lang="de">Buchungssystem, Gutscheine, Kasse, Echtzeit-Lager, Buchhaltung und unsere Gäste- &amp; Brennofen-App in einer nahtlosen Plattform. Inklusive hinterlegtem Grosshändler-Katalog.</span><span data-lang="en">Bookings, vouchers, till, real-time stock, accounting and our guest &amp; kiln app in one seamless platform. With the wholesaler’s catalogue built in.</span></p>
+        <div class="actions">
+          <a class="cta" href="kreativstudios.html" data-page="kreativstudios.html"><span data-lang="de">Für Kreativstudios</span><span data-lang="en">For creative studios</span></a>
+          <a class="more" href="grosshaendler.html" data-page="grosshaendler.html"><span data-lang="de">Partnerprogramm für Grosshändler</span><span data-lang="en">Partner programme for wholesalers</span></a>
+        </div>
       </div>
-
       <div class="art" aria-hidden="true">
         <div class="device">
-          <div class="dv-bar">
-            <svg aria-hidden="true"><use href="#bbMark"/></svg>
-            <span class="dv-title" data-lang="de">Heute im Studio</span><span class="dv-title" data-lang="en">Today in the studio</span>
-            <span class="dv-date" data-lang="de">Sa, 14. Dez.</span><span class="dv-date" data-lang="en">Sat, 14 Dec</span>
-          </div>
+          <div class="dv-bar"><svg aria-hidden="true"><use href="#bbMark"/></svg><span class="dv-title"><span data-lang="de">Heute im Studio</span><span data-lang="en">Today in the studio</span></span><span class="dv-date"><span data-lang="de">Sa, 19. Dez.</span><span data-lang="en">Sat, 19 Dec</span></span></div>
           <div class="kpis">
-            <div><b>€ 1.842</b><span data-lang="de">Finance · Umsatz</span><span data-lang="en">Finance · revenue</span></div>
-            <div><b>37</b><span data-lang="de">Goods · im Ofen</span><span data-lang="en">Goods · in the kiln</span></div>
-            <div><b>58</b><span data-lang="de">Communication · Nachrichten</span><span data-lang="en">Communication · messages</span></div>
-            <div><b>24</b><span data-lang="de">People · Gäste</span><span data-lang="en">People · guests</span></div>
+            <div><b>1.842</b><span data-lang="de">Umsatz</span><span data-lang="en">Revenue</span></div>
+            <div><b>37</b><span data-lang="de">Im Brennofen</span><span data-lang="en">In the kiln</span></div>
+            <div><b>58</b><span data-lang="de">Nachrichten</span><span data-lang="en">Messages</span></div>
+            <div><b>24</b><span data-lang="de">Gäste</span><span data-lang="en">Guests</span></div>
           </div>
-          <div class="dv-chart" aria-hidden="true">
-            <i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:86%"></i><i class="now" style="height:72%"></i>
-          </div>
+          <div class="dv-chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:86%"></i><i class="now" style="height:72%"></i></div>
           <ul class="dv-list">
-            <li><time>10:00</time><span data-lang="de">Familie · 4 Plätze</span><span data-lang="en">Family · 4 seats</span><em class="ok" data-lang="de">eingecheckt</em><em class="ok" data-lang="en">checked in</em></li>
-            <li><time>14:00</time><span data-lang="de">Kindergeburtstag · 8 Plätze</span><span data-lang="en">Kids' party · 8 seats</span><em data-lang="de">bezahlt</em><em data-lang="en">paid</em></li>
-            <li><time>16:30</time><span data-lang="de">Firmenevent · 12 Plätze</span><span data-lang="en">Team event · 12 seats</span><em data-lang="de">Anzahlung</em><em data-lang="en">deposit</em></li>
+            <li><time>10:00</time><span data-lang="de">Familie · 4 Plätze</span><span data-lang="en">Family · 4 seats</span><em class="ok"><span data-lang="de">eingecheckt</span><span data-lang="en">checked in</span></em></li>
+            <li><time>14:00</time><span data-lang="de">Kindergeburtstag · 8 Plätze</span><span data-lang="en">Kids’ party · 8 seats</span><em><span data-lang="de">bezahlt</span><span data-lang="en">paid</span></em></li>
+            <li><time>16:30</time><span data-lang="de">Firmenevent · 12 Plätze</span><span data-lang="en">Team event · 12 seats</span><em><span data-lang="de">Anzahlung</span><span data-lang="en">deposit</span></em></li>
           </ul>
         </div>
-
-        <div class="note note-book px" data-speed="0.12" data-var>
-          <span class="app"><svg aria-hidden="true"><use href="#bbMark"/></svg>Bisque &amp; Bytes<time data-lang="de">jetzt</time><time data-lang="en">now</time></span>
-          <b data-lang="de">Neue Buchung</b><b data-lang="en">New booking</b>
-          <small data-lang="de">Sa 14:00 · Geburtstag · 8 Plätze</small><small data-lang="en">Sat 2 pm · Birthday · 8 seats</small>
-        </div>
-        <div class="note note-ready px" data-speed="0.2" data-var>
-          <span class="app"><svg aria-hidden="true"><use href="#bbMark"/></svg>Bisque &amp; Bytes<time data-lang="de">vor 2 Min.</time><time data-lang="en">2 min ago</time></span>
-          <b data-lang="de">Abholbereit</b><b data-lang="en">Ready for pickup</b>
-          <small data-lang="de">Ihre Tasse ist gebrannt und wartet in Regal B3.</small><small data-lang="en">Your mug is fired and waiting on shelf B3.</small>
-        </div>
-        <div class="note note-gift px" data-speed="0.08" data-var>
-          <span class="app"><svg aria-hidden="true"><use href="#bbMark"/></svg>Bisque &amp; Bytes<time>22:41</time></span>
-          <b data-lang="de">Gutschein verkauft</b><b data-lang="en">Gift voucher sold</b>
-          <small data-lang="de">€ 50 · online, während das Studio geschlossen war</small><small data-lang="en">€50 · online, while the studio was closed</small>
-        </div>
+        <div class="note note-a"><b><span data-lang="de">Glasiert &amp; abholbereit</span><span data-lang="en">Glazed &amp; ready</span></b><span data-lang="de">Ihre Tasse wartet in Regal B3.</span><span data-lang="en">Your mug is waiting on shelf B3.</span></div>
+        <div class="note note-b"><b><span data-lang="de">Gutschein verkauft</span><span data-lang="en">Gift voucher sold</span></b><span data-lang="de">Um 22:41, das Studio war längst zu.</span><span data-lang="en">At 22:41, long after closing time.</span></div>
       </div>
     </div>
   </div>
 </header>
 
-
 <main>
-  <section class="flows" data-scope>
+  <section id="flows">
     <div class="wrap">
-      <p class="kicker" data-lang="de">Ein System. Vier Flows.</p><p class="kicker" data-lang="en">One system. Four flows.</p>
-      <h2 data-lang="de">Alles, was in einem Studio fließt</h2>
-      <h2 data-lang="en">Everything that flows through a studio</h2>
-      <p class="section-lead" data-lang="de">Jedes kreative Studio lebt von vier Bewegungen: Geld, Ware, Kommunikation und Menschen. Bisque &amp; Bytes steuert alle vier in einem System, vom ersten bis zum letzten Schritt.</p>
-      <p class="section-lead" data-lang="en">Every creative studio runs on four movements: money, goods, communication and people. Bisque &amp; Bytes manages all four in one system, from the first step to the last.</p>
+      <h2><span data-lang="de">Ein System statt Zettelwirtschaft und Insellösungen</span><span data-lang="en">One system instead of paper slips and separate tools</span></h2>
+      <p class="section-lead"><span data-lang="de">Vier Flüsse halten ein Studio am Laufen. Von der ersten Online-Reservierung über den QR-Laufzettel im Brennprozess bis zur Nachbestellung beim Grosshändler greift jeder Schritt in den nächsten.</span><span data-lang="en">Four flows keep a studio running. From the first online booking to the QR tag in the kiln and the reorder at the wholesaler, each step leads into the next.</span></p>
       <article class="flowrow">
         <div class="flow-head">
           <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
           <span class="flow-num">01</span>
-          <h3>Finance Flow</h3>
-          <p data-lang="de">Jeder Euro und Franken, vom ersten Klick bis in die Buchhaltung.</p><p data-lang="en">Every euro and franc, from the first click to the accountant.</p>
+          <h3><span data-lang="de">Finanz-Fluss</span><span data-lang="en">Finance Flow</span></h3>
+          <p><span data-lang="de">Jede Zahlung – von der App-Buchung bis in die Buchhaltung.</span><span data-lang="en">Every payment, from the booking in the app to the books.</span></p>
         </div>
         <ol class="track">
-            <li><span data-lang="de">Anzahlung bei der Buchung</span><span data-lang="en">Deposit at booking</span></li>
-            <li><span data-lang="de">Kasse, Karte &amp; TWINT</span><span data-lang="en">Till, card &amp; TWINT</span></li>
-            <li><span data-lang="de">Gutscheine &amp; Restwerte</span><span data-lang="en">Vouchers &amp; balances</span></li>
-            <li><span data-lang="de">Tagesabschluss</span><span data-lang="en">Daily closing</span></li>
-            <li><span data-lang="de">Export an die Buchhaltung</span><span data-lang="en">Export to accounting</span></li>
+          <li><span data-lang="de">Buchung &amp; Gutscheinkauf in der App</span><span data-lang="en">Booking &amp; voucher purchase in the app</span></li>
+          <li><span data-lang="de">Gutschein- &amp; Geschenk-Übertrag per App</span><span data-lang="en">Vouchers &amp; gifts passed on in the app</span></li>
+          <li><span data-lang="de">Kasse vor Ort (Karte, Mobile &amp; Bar)</span><span data-lang="en">Till on site (card, mobile &amp; cash)</span></li>
+          <li><span data-lang="de">Rechtssicherer Tagesabschluss</span><span data-lang="en">Compliant daily closing</span></li>
+          <li><span data-lang="de">Automatisierte Buchhaltung &amp; Export</span><span data-lang="en">Automated accounting &amp; export</span></li>
         </ol>
       </article>
       <article class="flowrow">
         <div class="flow-head">
           <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
           <span class="flow-num">02</span>
-          <h3>Goods Flow</h3>
-          <p data-lang="de">Jeder Rohling, vom Großhändler bis zurück in die Hände des Gastes.</p><p data-lang="en">Every piece of bisque, from the wholesaler back into the guest’s hands.</p>
+          <h3><span data-lang="de">Waren- &amp; Prozess-Fluss</span><span data-lang="en">Goods &amp; Process Flow</span></h3>
+          <p><span data-lang="de">Jedes Material &amp; Kunstwerk – vom Grosshändler-Katalog bis zur Scan-Übergabe.</span><span data-lang="en">Every material and artwork, from the wholesaler’s catalogue to the scan at handover.</span></p>
         </div>
         <ol class="track">
-            <li><span data-lang="de">Bestellung beim Großhändler</span><span data-lang="en">Order from the wholesaler</span></li>
-            <li><span data-lang="de">Wareneingang &amp; Lager</span><span data-lang="en">Goods in &amp; stock</span></li>
-            <li><span data-lang="de">Verkauf am Tisch</span><span data-lang="en">Sold at the table</span></li>
-            <li><span data-lang="de">Brennofen</span><span data-lang="en">Kiln</span></li>
-            <li><span data-lang="de">Regal &amp; Abholung</span><span data-lang="en">Shelf &amp; pickup</span></li>
+          <li><span data-lang="de">Grosshändler-Katalog im System</span><span data-lang="en">Wholesaler catalogue in the system</span></li>
+          <li><span data-lang="de">Wareneingang &amp; Echtzeit-Lager</span><span data-lang="en">Goods in &amp; real-time stock</span></li>
+          <li><span data-lang="de">Kunstwerk-Erfassung &amp; QR-Laufzettel</span><span data-lang="en">Artwork check-in &amp; QR tag</span></li>
+          <li><span data-lang="de">Brennprozess (Glasiert &amp; Gebrannt)</span><span data-lang="en">Kiln process (glazed &amp; fired)</span></li>
+          <li><span data-lang="de">Abholregal &amp; Scan-Ausbuchung</span><span data-lang="en">Pickup shelf &amp; scan-out</span></li>
         </ol>
       </article>
       <article class="flowrow">
         <div class="flow-head">
           <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
           <span class="flow-num">03</span>
-          <h3>Communication Flow</h3>
-          <p data-lang="de">Die richtige Nachricht zur richtigen Zeit, automatisch.</p><p data-lang="en">The right message at the right moment, automatically.</p>
+          <h3><span data-lang="de">Kommunikations-Fluss</span><span data-lang="en">Communication Flow</span></h3>
+          <p><span data-lang="de">Die richtige Nachricht zur richtigen Zeit – vollautomatisch per App, Messenger &amp; Mail.</span><span data-lang="en">The right message at the right time, automatically by app, messenger and email.</span></p>
         </div>
         <ol class="track">
-            <li><span data-lang="de">Buchungsbestätigung</span><span data-lang="en">Booking confirmation</span></li>
-            <li><span data-lang="de">Erinnerung</span><span data-lang="en">Reminder</span></li>
-            <li><span data-lang="de">„Abholbereit“ mit Foto</span><span data-lang="en">“Ready for pickup” with photo</span></li>
-            <li><span data-lang="de">Gutschein &amp; Geburtstag</span><span data-lang="en">Voucher &amp; birthday</span></li>
-            <li><span data-lang="de">Newsletter</span><span data-lang="en">Newsletter</span></li>
+          <li><span data-lang="de">Buchungs- &amp; Gutschein&shy;bestätigung</span><span data-lang="en">Booking &amp; voucher confirmation</span></li>
+          <li><span data-lang="de">Termin-Erinnerung &amp; Geschenk-Info</span><span data-lang="en">Appointment reminder &amp; gift notice</span></li>
+          <li><span data-lang="de">Status: Glasiert &amp; Abholbereit</span><span data-lang="en">Status: glazed &amp; ready for pickup</span></li>
+          <li><span data-lang="de">Abhol-Erinnerung &amp; Feedback</span><span data-lang="en">Pickup reminder &amp; feedback</span></li>
+          <li><span data-lang="de">Wiederbesuchs-Impuls in der App</span><span data-lang="en">Invitation to return in the app</span></li>
         </ol>
       </article>
       <article class="flowrow">
         <div class="flow-head">
           <span class="flow-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/></svg></span>
           <span class="flow-num">04</span>
-          <h3>People Flow</h3>
-          <p data-lang="de">Jeder Gast, vom ersten Besuch auf der Website bis zum Stammgast.</p><p data-lang="en">Every guest, from the first website visit to regular.</p>
+          <h3><span data-lang="de">Gäste- &amp; App-Fluss</span><span data-lang="en">Guest &amp; App Flow</span></h3>
+          <p><span data-lang="de">Jeder Gast – von der Buchung bis zur Abholung alles in einer App.</span><span data-lang="en">Every guest, from booking to pickup, all in one app.</span></p>
         </div>
         <ol class="track">
-            <li><span data-lang="de">Entdecken</span><span data-lang="en">Discover</span></li>
-            <li><span data-lang="de">Buchen</span><span data-lang="en">Book</span></li>
-            <li><span data-lang="de">Einchecken</span><span data-lang="en">Check in</span></li>
-            <li><span data-lang="de">Malen &amp; gestalten</span><span data-lang="en">Paint &amp; create</span></li>
-            <li><span data-lang="de">Wiederkommen</span><span data-lang="en">Come back</span></li>
+          <li><span data-lang="de">Platz &amp; Workshop buchen (App)</span><span data-lang="en">Book a seat or workshop (app)</span></li>
+          <li><span data-lang="de">Gutscheine verwalten &amp; verschenken</span><span data-lang="en">Manage &amp; give vouchers</span></li>
+          <li><span data-lang="de">Check-in &amp; Kunstwerk-Erfassung</span><span data-lang="en">Check-in &amp; artwork registration</span></li>
+          <li><span data-lang="de">Brennstatus &amp; Abholschein</span><span data-lang="en">Kiln status &amp; pickup slip</span></li>
+          <li><span data-lang="de">QR-Abholung &amp; Neu-Buchung</span><span data-lang="en">QR pickup &amp; next booking</span></li>
         </ol>
       </article>
     </div>
   </section>
-  <section class="showroom" data-scope>
+  <section class="tint">
     <div class="wrap">
-      <h2 data-lang="de">Überzeugen Sie sich selbst</h2>
-      <h2 data-lang="en">See it for yourself</h2>
-      <p data-lang="de">Bisque &amp; Bytes läuft jeden Tag in unseren eigenen Studios. Besuchen Sie uns und sehen Sie das System im Einsatz.</p>
-      <p data-lang="en">Bisque &amp; Bytes runs every day in our own studios. Visit us and see the system at work.</p>
-      <p class="visit" data-lang="de">In <a href="https://www.crea.cafe/visit?cafe=hohenems" target="_blank" rel="noopener">Hohenems</a> und <a href="https://www.crea.cafe/visit?cafe=dornbirn" target="_blank" rel="noopener">Dornbirn</a>, Vorarlberg.</p>
-      <p class="visit" data-lang="en">In <a href="https://www.crea.cafe/visit?cafe=hohenems" target="_blank" rel="noopener">Hohenems</a> and <a href="https://www.crea.cafe/visit?cafe=dornbirn" target="_blank" rel="noopener">Dornbirn</a>, Vorarlberg, Austria.</p>
+      <h2><span data-lang="de">Für Studios und für ihre Lieferanten</span><span data-lang="en">For studios and for their suppliers</span></h2>
+      <div class="two">
+        <div>
+          <h3><span data-lang="de">Mehr Zeit für Gäste, kein Zettelchaos</span><span data-lang="en">More time for guests, no paper chaos</span></h3>
+          <p><span data-lang="de">Ob Keramikmalen, Tufting, Leinwand-Workshops oder Manufaktur-Events: Tischbuchungen, Gutscheine, Kasse, Brennprozess und Lagerbestand in einem einzigen System.</span><span data-lang="en">Pottery painting, tufting, canvas workshops or factory events: table bookings, vouchers, till, kiln process and stock in a single system.</span></p>
+          <a href="kreativstudios.html" data-page="kreativstudios.html"><span data-lang="de">Die Lösung für Kreativstudios</span><span data-lang="en">The solution for creative studios</span></a>
+        </div>
+        <div>
+          <h3><span data-lang="de">Ihr Katalog als Standard im Studio-Alltag</span><span data-lang="en">Your catalogue at the heart of the studio</span></h3>
+          <p><span data-lang="de">Wir hinterlegen Ihren Artikelstamm im System. Sinkt der Bestand im Studio, bestellt der Kunde mit einem Klick direkt bei Ihnen nach – ohne eigenen IT-Aufwand für Sie.</span><span data-lang="en">We load your product range into the system. When stock runs low, the studio reorders from you with one click, with no IT work on your side.</span></p>
+          <a href="grosshaendler.html" data-page="grosshaendler.html"><span data-lang="de">Distributor werden</span><span data-lang="en">Become a distributor</span></a>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="contact" id="kontakt" data-scope>
+  <section class="showroom">
     <div class="wrap">
-      <svg class="mini px" data-speed="-0.12" data-up aria-hidden="true"><use href="#bbMark"/></svg>
-      <h2 data-lang="de">Frühen Zugang sichern</h2>
-      <h2 data-lang="en">Get early access</h2>
-      <p data-lang="de">Wir starten mit ausgewählten Pilot-Studios: Keramik, Malen, Kreativ-Workshops. Schreiben Sie uns, wenn Ihr Studio dabei sein möchte.</p>
-      <p data-lang="en">We are starting with a few pilot studios: ceramics, painting, creative workshops. Write to us if your studio would like to join.</p>
-      <a class="mail" href="mailto:hallo@bisquebytes.pro?subject=Bisque%20%26%20Bytes%20-%20Pilot-Studio">hallo@bisquebytes.pro</a>
+      <h2><span data-lang="de">Überzeugen Sie sich selbst</span><span data-lang="en">See it for yourself</span></h2>
+      <p><span data-lang="de">Die Basis von Bisque &amp; Bytes läuft jeden Tag in unseren eigenen Studios in</span><span data-lang="en">The core of Bisque &amp; Bytes runs every day in our own studios in</span>
+        <a href="https://www.crea.cafe/visit?cafe=hohenems" target="_blank" rel="noopener">Hohenems</a> <span data-lang="de">und</span><span data-lang="en">and</span>
+        <a href="https://www.crea.cafe/visit?cafe=dornbirn" target="_blank" rel="noopener">Dornbirn</a>, Vorarlberg.
+        <span data-lang="de">Besuchen Sie uns und sehen Sie das System im Einsatz.</span><span data-lang="en">Visit us and see the system at work.</span></p>
+    </div>
+  </section>
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <svg aria-hidden="true"><use href="#bbMark"/></svg>
+      <h2><span data-lang="de">Bereit für den digitalen Studio-Alltag?</span><span data-lang="en">Ready for the digital studio?</span></h2>
+      <p><span data-lang="de">Wir starten mit ausgewählten Pilot-Studios. Vereinbaren Sie eine unverbindliche Live-Demo von 20 Minuten oder erfahren Sie, wie Sie als Grosshändler Vertriebspartner werden.</span><span data-lang="en">We are starting with selected pilot studios. Book a free 20-minute live demo, or find out how to become a distribution partner as a wholesaler.</span></p>
+      <a class="cta" href="mailto:hallo@bisquebytes.pro?subject=Bisque%20%26%20Bytes%20-%20Live-Demo"><span data-lang="de">Live-Demo vereinbaren</span><span data-lang="en">Book a live demo</span></a>
+      <a class="mail" href="mailto:hallo@bisquebytes.pro">hallo@bisquebytes.pro</a>
     </div>
   </section>
 </main>
@@ -392,66 +181,16 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Bisque &amp; Bytes</span>
-    <span>
-      <a href="datenschutz.html" data-lang="de">Datenschutz</a>
-      <a href="datenschutz.html" data-lang="en">Privacy</a>
-    </span>
+    <nav aria-label="Footer">
+      <a href="index.html" data-page="index.html"><span data-lang="de">Übersicht</span><span data-lang="en">Overview</span></a>
+      <a href="kreativstudios.html" data-page="kreativstudios.html"><span data-lang="de">Für Kreativstudios</span><span data-lang="en">For studios</span></a>
+      <a href="grosshaendler.html" data-page="grosshaendler.html"><span data-lang="de">Für Grosshändler</span><span data-lang="en">For wholesalers</span></a>
+      <a href="app.html" data-page="app.html"><span data-lang="de">Die App</span><span data-lang="en">The app</span></a>
+      <a href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
+    </nav>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var root = document.documentElement;
-    var buttons = document.querySelectorAll('[data-set-lang]');
-    function setLang(lang) {
-      root.lang = lang;
-      document.title = lang === 'en'
-        ? 'Bisque & Bytes – Studio management & POS software for creative spaces'
-        : 'Bisque & Bytes – Studio-Management & Kassensoftware für kreative Studios';
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
-      });
-    }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
-    });
-    var nav = (navigator.language || 'de').toLowerCase();
-    if (nav.indexOf('de') !== 0) setLang('en');
-
-
-    // Parallax: each .px layer moves at its own speed relative to how far
-    // its section is from the middle of the screen. Off when the visitor
-    // prefers reduced motion.
-    var layers = [].slice.call(document.querySelectorAll('.px'));
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (layers.length && !still) {
-      var ticking = false;
-      var update = function () {
-        var mid = window.innerHeight / 2;
-        layers.forEach(function (el) {
-          var scope = el.closest('[data-scope]') || el.parentNode;
-          var r = scope.getBoundingClientRect();
-          if (r.bottom < -600 || r.top > window.innerHeight + 600) return;
-          var y = ((r.top + r.height / 2) - mid) * parseFloat(el.getAttribute('data-speed'));
-          var max = parseFloat(el.getAttribute('data-max') || 0);
-          if (max) y = Math.max(-max, Math.min(max, y));
-          // Drawings that sit above text only rise, so they never run into it.
-          if (el.hasAttribute('data-up')) y = Math.min(0, y);
-          y = Math.round(y * 10) / 10;
-          var rot = parseFloat(el.getAttribute('data-rot') || 0);
-          if (el.hasAttribute('data-var')) el.style.setProperty('--py', y + 'px');
-          else el.style.transform = 'translateY(' + y + 'px)' + (rot ? ' rotate(' + (y * rot).toFixed(1) + 'deg)' : '');
-        });
-        ticking = false;
-      };
-      window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-      }, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    }
-  })();
-</script>
+<script src="site.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7bf5cd47c0ba4b5bbfbaec0dc085c44b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
