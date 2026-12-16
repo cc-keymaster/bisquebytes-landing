@@ -177,6 +177,7 @@ def page(fn, title, title_en, desc, main):
       <div>
         <strong>Bisque &amp; Bytes</strong>
         <p>{CLAIM}</p>
+        <a href="mailto:{MAIL}">{MAIL}</a>
       </div>
       <nav class="footer-links" aria-label="Footer">
 {foot}
