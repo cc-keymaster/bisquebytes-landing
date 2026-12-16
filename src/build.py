@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Writes the four public pages from the texts below.
-Page structure follows Urs's drafts of 16 Dec 2026 (kreativstudios-v4, grosshaendler, index, app).
+The German text is Urs's drafts of 16 Dec 2026 word for word.
+Only the mail address differs: the domains in the drafts are not registered.
 Run `python3 src/build.py` after a change and commit the generated HTML too."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = (ROOT / "src/mark.svg").read_text()
-V = "4"  # raise when site.css or site.js changes, so browsers fetch the new file
+V = "5"  # raise when site.css or site.js changes, so browsers fetch the new file
 MAIL = "hallo@bisquebytes.pro"
 
 
@@ -36,6 +37,12 @@ ICON = {
 }
 NAV = [
     ("index.html", t("Übersicht", "Overview")),
+    ("kreativstudios.html", t("Für Kreativstudios", "For studios")),
+    ("grosshaendler.html", t("Für Grosshändler", "For wholesalers")),
+    ("app.html", t("Die App", "The app")),
+]
+NAV_STUDIO = [
+    ("index.html", t("Übersicht", "Overview")),
     ("kreativstudios.html", t("Kreativstudios", "Studios")),
     ("app.html", t("App", "App")),
     ("grosshaendler.html", t("Grosshändler", "Wholesalers")),
@@ -48,7 +55,7 @@ FLOWS = [
      [("Buchung &amp; Gutscheinkauf in der App", "Booking &amp; voucher purchase in the app"),
       ("Gutschein- &amp; Geschenk-Übertrag per App", "Vouchers &amp; gifts passed on in the app"),
       ("Kasse vor Ort (Karte, Mobile &amp; Bar)", "Till on site (card, mobile &amp; cash)"),
-      ("Tagesabschluss", "Daily closing"),
+      ("Rechtssicherer Tagesabschluss", "Legally compliant daily closing"),
       ("Automatisierte Buchhaltung &amp; Export", "Automated accounting &amp; export")]),
     ("box", ("Waren- &amp; Prozess-Fluss", "Goods &amp; Process Flow"),
      ("Jedes Material &amp; Kunstwerk – vom Grosshändler-Katalog bis zur Scan-Übergabe.", "Every material and artwork, from the wholesaler’s catalogue to the scan at handover."),
@@ -89,6 +96,9 @@ def flowrow(i):
 {li}
           </ol>
         </div>"""
+
+
+FLOW_PICTURE = '      <div class="flow-visual">\n' + "\n".join(flowrow(i) for i in range(4)) + "\n      </div>"
 
 
 def flow_card(num, title, rows):
@@ -161,10 +171,32 @@ CLAIM = t("Die All-in-One Plattform für Kreativstudios und Grosshändler in Deu
           "The all-in-one platform for creative studios and wholesalers in Germany and Switzerland.")
 
 
-def page(fn, title, title_en, desc, main, demo="kontakt", claim=CLAIM):
+LEGAL = f'<a href="datenschutz.html">{t("Datenschutz", "Privacy")}</a> · <a href="impressum.html">{t("Impressum", "Legal notice")}</a>'
+
+
+def page(fn, title, title_en, desc, main):
+    studio = fn == "kreativstudios.html"
+    button = jump("preis", "Live-Demo", "btn btn-primary") if studio else jump("kontakt", t("Demo anfragen", "Request a demo"), "btn btn-primary")
     nav = "\n".join(
-        f'        <a href="{f}" data-page="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == fn else ""}>{n}</a>' for f, n in NAV)
+        f'        <a href="{f}" data-page="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == fn else ""}>{n}</a>' for f, n in (NAV_STUDIO if studio else NAV))
     foot = "\n".join(f"        {link(f, n)}" for f, n in NAV)
+    if studio:
+        footer = f"""    <p class="footer-line"><strong>Bisque &amp; Bytes</strong> · {t("Das Betriebssystem für Kreativstudios weltweit", "The operating system for creative studios worldwide")} · <a href="mailto:{MAIL}">{MAIL}</a></p>
+    <p class="footer-line legal">{LEGAL}</p>"""
+    else:
+        footer = f"""    <div class="footer-inner">
+      <div>
+        <strong>Bisque &amp; Bytes</strong>
+        <p>{CLAIM}</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+{foot}
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Bisque &amp; Bytes – {t("Deutschland &amp; Schweiz", "Germany &amp; Switzerland")}</span>
+      <span>{LEGAL} · {t("AGB", "Terms")}</span>
+    </div>"""
     url = "https://bisquebytes.pro/" + ("" if fn == "index.html" else fn)
     html = f"""<!DOCTYPE html>
 <html lang="de" data-title-en="{title_en}">
@@ -197,7 +229,7 @@ def page(fn, title, title_en, desc, main, demo="kontakt", claim=CLAIM):
     </a>
     <nav class="nav" id="nav" aria-label="Navigation">
 {nav}
-        <a class="btn btn-primary" href="#{demo}">Live-Demo</a>
+        {button}
     </nav>
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
@@ -212,20 +244,7 @@ def page(fn, title, title_en, desc, main, demo="kontakt", claim=CLAIM):
 
 <footer>
   <div class="container">
-    <div class="footer-inner">
-      <div>
-        <strong>Bisque &amp; Bytes</strong>
-        <p>{claim}</p>
-        <a href="mailto:{MAIL}">{MAIL}</a>
-      </div>
-      <nav class="footer-links" aria-label="Footer">
-{foot}
-      </nav>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Bisque &amp; Bytes</span>
-      <span><a href="datenschutz.html">{t("Datenschutz", "Privacy")}</a> · <a href="impressum.html">{t("Impressum", "Legal notice")}</a></span>
-    </div>
+{footer}
   </div>
 </footer>
 <script src="site.js?v={V}"></script>
@@ -236,14 +255,14 @@ def page(fn, title, title_en, desc, main, demo="kontakt", claim=CLAIM):
     (ROOT / fn).write_text(html)
 
 
-DEMO = "Bisque%20%26%20Bytes%20-%20Live-Demo"
+DEMO = "Live-Demo%20Kreativstudio"
 APPDEMO = "Bisque%20%26%20Bytes%20-%20App-Demo"
 PARTNER = "Bisque%20%26%20Bytes%20-%20Partnerprogramm"
 
 # ---------------------------------------------------------------- overview
 page("index.html",
-     "Bisque &amp; Bytes – Das Betriebssystem für Kreativstudios &amp; Grosshändler",
-     "Bisque &amp; Bytes – The operating system for creative studios &amp; wholesalers",
+     "Bisque &amp; Bytes | Das Betriebssystem für Kreativstudios &amp; Grosshändler",
+     "Bisque &amp; Bytes | The operating system for creative studios &amp; wholesalers",
      "Buchung, Gutscheine, Kasse, Lager, Buchhaltung und Gäste-App in einer Plattform für Kreativstudios in Deutschland und der Schweiz, verbunden mit dem Grosshändler.",
      hero(t("Für Deutschland &amp; die Schweiz", "For Germany &amp; Switzerland"),
           t("Das komplette Betriebssystem für Kreativstudios – direkt verbunden mit dem Grosshändler.",
@@ -252,12 +271,11 @@ page("index.html",
             "Bookings, vouchers, till, real-time stock, accounting and our guest &amp; kiln app in one seamless platform. With the wholesaler’s catalogue pre-installed."),
           (link("kreativstudios.html", t("Lösung für Kreativstudios entdecken", "Discover the studio solution"), "btn btn-primary"),
            link("grosshaendler.html", t("Partnerprogramm für Grosshändler", "Partner programme for wholesalers"), "btn btn-ghost")))
-     # Urs, 15 Dec: only teaser text here, the flows themselves are on the studio page.
      + section(t("Vier vernetzte Prozesse", "Four connected processes"),
                t("Ein System statt Zettelwirtschaft und Insellösungen", "One system instead of paper slips and separate tools"),
-               t("Von der ersten Online-Reservierung über den QR-Laufzettel im Brennprozess bis zur 1&#8209;Klick-Nachbestellung beim Grosshändler greift jeder Schritt automatisch ineinander.",
+               t("Von der ersten Online-Reservierung über den QR-Laufzettel im Brennprozess bis zur 1-Klick-Nachbestellung beim Grosshändler greift jeder Schritt automatisch ineinander.",
                  "From the first online booking and the QR tag in the kiln to the one-click reorder at the wholesaler, every step connects automatically."),
-               "      " + link("kreativstudios.html#flows", t("Die 4 Flows entdecken", "Discover the 4 flows"), "btn btn-primary"), white=True)
+               FLOW_PICTURE, white=True)
      + section(t("Zwei Zielgruppen, ein Ökosystem", "Two audiences, one ecosystem"),
                t("Massgeschneidert für Studios und Lieferanten", "Made to measure for studios and suppliers"), "",
                grid(2, [
@@ -288,10 +306,10 @@ CARDS = [
         ("Buchung &amp; Gutscheinkauf in der App", "Booking &amp; voucher purchase in the app"),
         ("Gutschein- &amp; Geschenk-Übertrag per App", "Vouchers &amp; gifts passed on in the app"),
         ("Kasse vor Ort (Karte, Mobile &amp; Bar)", "Till on site (card, mobile &amp; cash)"),
-        ("Tagesabschluss", "Daily closing"),
+        ("Rechtssicherer Tagesabschluss", "Legally compliant daily closing"),
         ("Automatisierte Buchhaltung &amp; Export", "Automated accounting &amp; export")]),
     (("02 · WAREN- &amp; PROZESS-FLUSS", "02 · GOODS &amp; PROCESS FLOW"), ("Katalog bis Übergabe", "Catalogue to handover"), [
-        ("Grosshändler-Katalog im System (1&#8209;Klick-Order)", "Wholesaler catalogue in the system (1&#8209;click order)"),
+        ("Grosshändler-Katalog im System (1-Klick-Order)", "Wholesaler catalogue in the system (1-click order)"),
         ("Wareneingang &amp; Echtzeit-Lager", "Goods in &amp; real-time stock"),
         ("Kunstwerk-Erfassung &amp; QR-Laufzettel (App)", "Artwork check-in &amp; QR tag (app)"),
         ("Brennprozess-Tracking (Glasiert &amp; Gebrannt)", "Kiln tracking (glazed &amp; fired)"),
@@ -313,7 +331,7 @@ INCLUDED = [
     ("Weltweit einsatzbereit (Multi-Currency &amp; Tax)", "Ready worldwide (multi-currency &amp; tax)"),
     ("Gäste- &amp; Studio-App inkl. QR-Brennprozess", "Guest &amp; studio app incl. QR kiln process"),
     ("Buchungssystem &amp; Geschenk-Gutschein-Übertrag", "Booking system &amp; gift voucher transfer"),
-    ("Vorinstallierter Grosshändler-Katalog (1&#8209;Klick-Order)", "Pre-installed wholesaler catalogue (1&#8209;click order)"),
+    ("Vorinstallierter Grosshändler-Katalog (1-Klick-Order)", "Pre-installed wholesaler catalogue (1-click order)"),
     ("Kasse vor Ort &amp; automatisierte Buchhaltung", "Till on site &amp; automated accounting"),
     ("Laufende Updates &amp; persönlicher Support", "Regular updates &amp; personal support"),
 ]
@@ -337,29 +355,26 @@ page("kreativstudios.html",
     <div class="container">
       <div class="section-header center">
         <h2>{t("Vier Flows. Ein durchgängiger Takt.", "Four flows. One steady rhythm.")}</h2>
-        <p>{t("Vom ersten Klick Ihres Gastes bis zur automatischen Nachbestellung beim Grosshändler greift alles ineinander.",
+        <p>{t("Vom ersten Klick deines Gastes bis zur automatischen Nachbestellung beim Grosshändler greift alles ineinander.",
               "From your guest’s first click to the automatic reorder at the wholesaler, everything works together.")}</p>
       </div>
-      <div class="flow-visual wide-only">
-""" + "\n".join(flowrow(i) for i in range(4)) + """
-      </div>
-""" + grid(4, [flow_card(t(*n), t(*h), r) for n, h, r in CARDS]) + f"""
+""" + FLOW_PICTURE + "\n" + grid(4, [flow_card(t(*n), t(*h), r) for n, h, r in CARDS]) + f"""
     </div>
   </section>
   <section class="pricing" id="preis">
     <div class="pricing-inner">
       <h2>{t("Ein System. Ein klarer Preis.", "One system. One clear price.")}</h2>
-      <p>{t("Voller Funktionsumfang für Ihr Studio – weltweit skalierbar, ohne Paket-Dschungel.", "The full feature set for your studio, scalable worldwide, without a jungle of packages.")}</p>
+      <p>{t("Voller Funktionsumfang für dein Studio – weltweit skalierbar, ohne Paket-Dschungel.", "The full feature set for your studio, scalable worldwide, without a jungle of packages.")}</p>
       <div class="price-card">
         <div class="price-split">
           <div class="price-box">
             <span class="price-label">{t("Einmaliges Onboarding", "One-off onboarding")}</span>
-            <div class="price-value">{t("1.250 €", "€1,250")}</div>
+            <div class="price-value">{t("1.250", "1,250")}</div>
             <span class="price-sub">{t("Komplett-Setup, Grosshändler-Katalog &amp; Team-Start", "Complete setup, wholesaler catalogue &amp; team start")}</span>
           </div>
           <div class="price-box">
             <span class="price-label">{t("Laufender Betrieb", "Monthly price")}</span>
-            <div class="price-value">{t("199 €", "€199")} <small>{t("/ Monat", "/ month")}</small></div>
+            <div class="price-value">199 <small>{t("/ Monat", "/ month")}</small></div>
             <span class="price-sub">{t("All-Inclusive Flatrate für alle 4 Flows", "All-inclusive flat rate for all 4 flows")}</span>
           </div>
         </div>
@@ -367,11 +382,10 @@ page("kreativstudios.html",
 {included}
         </ul>
         {mail(DEMO, t("Persönliche Live-Demo vereinbaren", "Book a personal live demo"))}
-        <p class="fine">{t("Nettopreise für gewerbliche Kunden.", "Net prices for business customers.")}</p>
       </div>
     </div>
   </section>
-""", demo="preis", claim=t("Das Betriebssystem für Kreativstudios weltweit.", "The operating system for creative studios worldwide."))
+""")
 
 # ---------------------------------------------------------------- app
 APP = [
@@ -424,7 +438,6 @@ page("app.html",
                mail(APPDEMO, t("App-Demo anfordern", "Request an app demo")), white=True))
 
 # ---------------------------------------------------------------- wholesalers
-# Urs, 15 Dec: no referral programme, so his "Stufe 1" card and the licence commission line are left out.
 def checks(rows):
     return '\n          <ul class="feature-list">' + "".join(f"<li>{t(*r)}</li>" for r in rows) + "</ul>"
 
@@ -434,8 +447,8 @@ page("grosshaendler.html",
      "Das Partnerprogramm für Grosshändler: Ihr Katalog im System Ihrer Kunden-Studios, Nachbestellung mit einem Klick und Betreuung durch uns.",
      hero(t("Partnerprogramm für Grosshändler", "Partner programme for wholesalers"),
           t("Machen Sie Ihren Katalog zum Betriebssystem Ihrer Kunden-Studios.", "Make your catalogue the operating system of your customers’ studios."),
-          t("Ihr kompletter Artikelstamm ist in Bisque &amp; Bytes fixfertig erfasst. Wenn ein Studio Rohlinge oder Material verbraucht, bestellt es mit einem Klick direkt bei Ihnen nach.",
-            "Your complete product range is ready to use in Bisque &amp; Bytes. When a studio uses up bisque or materials, it reorders from you with one click."),
+          t("Ihr kompletter Artikelstamm ist in Bisque &amp; Bytes fixfertig erfasst. Wenn ein Studio Rohlinge oder Material verbraucht, bestellt es mit einem Klick direkt bei Ihnen nach – und Sie verdienen zusätzlich an jeder Software-Lizenz mit.",
+            "Your complete product range is ready to use in Bisque &amp; Bytes. When a studio uses up bisque or materials, it reorders from you with one click, and you also earn on every software licence."),
           (jump("vorteile", t("Partnermodell entdecken", "Discover the partner model"), "btn btn-primary"),
            jump("kontakt", t("Gespräch mit der Geschäftsführung", "Talk to the management"), "btn btn-ghost")))
      + section(t("Warum Grosshändler auf Bisque &amp; Bytes setzen", "Why wholesalers choose Bisque &amp; Bytes"),
@@ -446,7 +459,7 @@ page("grosshaendler.html",
                    card(t("01 · KATALOG-INTEGRATION", "01 · CATALOGUE INTEGRATION"), t("Ihr Sortiment ist vorinstalliert", "Your range comes pre-installed"),
                         t("Artikelnummern, Produktbilder, Verpackungseinheiten und Einkaufspreise Ihres Sortiments sind bereits im System hinterlegt. Das Studio muss nichts abtippen.",
                           "Item numbers, product pictures, pack sizes and purchase prices of your range are already in the system. The studio has nothing to type in.")),
-                   card(t("02 · 1&#8209;KLICK-NACHBESTELLUNG", "02 · ONE-CLICK REORDERING"), t("Automatisierte Bestellvorschläge", "Automated order suggestions"),
+                   card(t("02 · 1-KLICK-NACHBESTELLUNG", "02 · ONE-CLICK REORDERING"), t("Automatisierte Bestellvorschläge", "Automated order suggestions"),
                         t("Sobald im Studio Material über Kasse oder App verbraucht wird, erkennt das System den Bedarf und übermittelt die Nachbestellung direkt an Sie.",
                           "As soon as material is used through the till or the app, the system sees the need and sends the reorder straight to you.")),
                    card(t("03 · KEIN SUPPORT-AUFWAND", "03 · NO SUPPORT WORK"), t("100 % Betreuung durch uns", "100% support from us"),
@@ -457,15 +470,22 @@ page("grosshaendler.html",
                t("So fliesst Ihr Katalog durch das gesamte Studio", "How your catalogue flows through the whole studio"),
                t("Vom Wareneingang über die Kunstwerk-Erfassung bis zur Nachbestellung bleibt Ihr Sortiment durchgehend im System verknüpft.",
                  "From goods in to artwork check-in and reordering, your range stays linked in the system throughout."),
-               '      <div class="flow-visual">\n' + flowrow(1) + "\n      </div>")
-     + section(t("Ihr Weg zur Partnerschaft", "Your way to a partnership"),
+               FLOW_PICTURE)
+     + section(t("Zwei Wege zur Partnerschaft", "Two ways to a partnership"),
                t("Einfacher Start als Distributor in DE &amp; CH", "An easy start as a distributor in Germany &amp; Switzerland"), "",
-               card(t("INTEGRATIONS-PARTNER", "INTEGRATION PARTNER"), t("Ihr Katalog fix im System", "Your catalogue built into the system"),
+               grid(2, [
+                   card(t("STUFE 1 · REFERRAL-PARTNER", "LEVEL 1 · REFERRAL PARTNER"), t("Empfehlen &amp; mitverdienen", "Recommend &amp; earn"),
+                        t("Sie informieren Ihre Studio-Kunden über Beileger in Ihren Lieferungen, Ihren Newsletter oder Ihr B2B-Portal.",
+                          "You inform your studio customers through inserts in your deliveries, your newsletter or your B2B portal."),
+                        checks([("Null technischer Integrationsaufwand", "Zero technical integration work"),
+                                ("Laufende Umsatzbeteiligung auf vermittelte Studios", "Ongoing revenue share on the studios you refer"),
+                                ("Fertige Info-Materialien von Bisque &amp; Bytes", "Ready-made information material from Bisque &amp; Bytes")])),
+                   card(t("STUFE 2 · INTEGRATIONS-PARTNER", "LEVEL 2 · INTEGRATION PARTNER"), t("Ihr Katalog fix im System", "Your catalogue built into the system"),
                     t("Wir hinterlegen Ihren gesamten Produktkatalog als Standard-Sortiment inklusive direkter Bestellanbindung.",
                       "We load your whole product catalogue as the standard range, including direct ordering."),
-                    checks([("Maximale Kundenbindung durch 1&#8209;Klick-Nachbestellung", "Maximum customer loyalty through one-click reordering"),
+                    checks([("Maximale Kundenbindung durch 1-Klick-Nachbestellung", "Maximum customer loyalty through one-click reordering"),
                             ("Höhere Bestellfrequenz &amp; weniger Bestellfehler", "More frequent orders &amp; fewer ordering mistakes"),
-                            ("Attraktive Partnerkonditionen &amp; Pilot-Programm", "Attractive partner terms &amp; pilot programme")]), " featured"), white=True)
+                            ("Attraktive Partnerkonditionen &amp; Pilot-Programm", "Attractive partner terms &amp; pilot programme")]), " featured")]), white=True)
      + cta_box(t("Werden Sie offizieller Distributionspartner", "Become an official distribution partner"),
                t("Lassen Sie uns in 20 Minuten besprechen, wie wir Ihren Katalog integrieren und gemeinsam Ihre Kunden-Studios in Deutschland und der Schweiz digitalisieren.",
                  "Let’s discuss in 20 minutes how we integrate your catalogue and digitise your customers’ studios in Germany and Switzerland together."),
