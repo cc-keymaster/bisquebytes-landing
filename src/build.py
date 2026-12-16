@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the four public pages from the texts below.
-The German text is Urs's drafts of 16 Dec 2026 word for word.
+The German text is Urs's drafts of 16 Dec 2026 word for word,
+except: prices in euros and no referral programme (decided 16 Dec).
 Only the mail address differs: the domains in the drafts are not registered.
 Run `python3 src/build.py` after a change and commit the generated HTML too."""
 from pathlib import Path
@@ -369,12 +370,12 @@ page("kreativstudios.html",
         <div class="price-split">
           <div class="price-box">
             <span class="price-label">{t("Einmaliges Onboarding", "One-off onboarding")}</span>
-            <div class="price-value">{t("1.250", "1,250")}</div>
+            <div class="price-value">{t("1.250 €", "€1,250")}</div>
             <span class="price-sub">{t("Komplett-Setup, Grosshändler-Katalog &amp; Team-Start", "Complete setup, wholesaler catalogue &amp; team start")}</span>
           </div>
           <div class="price-box">
             <span class="price-label">{t("Laufender Betrieb", "Monthly price")}</span>
-            <div class="price-value">199 <small>{t("/ Monat", "/ month")}</small></div>
+            <div class="price-value">{t("199 €", "€199")} <small>{t("/ Monat", "/ month")}</small></div>
             <span class="price-sub">{t("All-Inclusive Flatrate für alle 4 Flows", "All-inclusive flat rate for all 4 flows")}</span>
           </div>
         </div>
@@ -447,8 +448,8 @@ page("grosshaendler.html",
      "Das Partnerprogramm für Grosshändler: Ihr Katalog im System Ihrer Kunden-Studios, Nachbestellung mit einem Klick und Betreuung durch uns.",
      hero(t("Partnerprogramm für Grosshändler", "Partner programme for wholesalers"),
           t("Machen Sie Ihren Katalog zum Betriebssystem Ihrer Kunden-Studios.", "Make your catalogue the operating system of your customers’ studios."),
-          t("Ihr kompletter Artikelstamm ist in Bisque &amp; Bytes fixfertig erfasst. Wenn ein Studio Rohlinge oder Material verbraucht, bestellt es mit einem Klick direkt bei Ihnen nach – und Sie verdienen zusätzlich an jeder Software-Lizenz mit.",
-            "Your complete product range is ready to use in Bisque &amp; Bytes. When a studio uses up bisque or materials, it reorders from you with one click, and you also earn on every software licence."),
+          t("Ihr kompletter Artikelstamm ist in Bisque &amp; Bytes fixfertig erfasst. Wenn ein Studio Rohlinge oder Material verbraucht, bestellt es mit einem Klick direkt bei Ihnen nach.",
+            "Your complete product range is ready to use in Bisque &amp; Bytes. When a studio uses up bisque or materials, it reorders from you with one click."),
           (jump("vorteile", t("Partnermodell entdecken", "Discover the partner model"), "btn btn-primary"),
            jump("kontakt", t("Gespräch mit der Geschäftsführung", "Talk to the management"), "btn btn-ghost")))
      + section(t("Warum Grosshändler auf Bisque &amp; Bytes setzen", "Why wholesalers choose Bisque &amp; Bytes"),
@@ -471,21 +472,14 @@ page("grosshaendler.html",
                t("Vom Wareneingang über die Kunstwerk-Erfassung bis zur Nachbestellung bleibt Ihr Sortiment durchgehend im System verknüpft.",
                  "From goods in to artwork check-in and reordering, your range stays linked in the system throughout."),
                FLOW_PICTURE)
-     + section(t("Zwei Wege zur Partnerschaft", "Two ways to a partnership"),
+     + section(t("Ihr Weg zur Partnerschaft", "Your way to a partnership"),
                t("Einfacher Start als Distributor in DE &amp; CH", "An easy start as a distributor in Germany &amp; Switzerland"), "",
-               grid(2, [
-                   card(t("STUFE 1 · REFERRAL-PARTNER", "LEVEL 1 · REFERRAL PARTNER"), t("Empfehlen &amp; mitverdienen", "Recommend &amp; earn"),
-                        t("Sie informieren Ihre Studio-Kunden über Beileger in Ihren Lieferungen, Ihren Newsletter oder Ihr B2B-Portal.",
-                          "You inform your studio customers through inserts in your deliveries, your newsletter or your B2B portal."),
-                        checks([("Null technischer Integrationsaufwand", "Zero technical integration work"),
-                                ("Laufende Umsatzbeteiligung auf vermittelte Studios", "Ongoing revenue share on the studios you refer"),
-                                ("Fertige Info-Materialien von Bisque &amp; Bytes", "Ready-made information material from Bisque &amp; Bytes")])),
-                   card(t("STUFE 2 · INTEGRATIONS-PARTNER", "LEVEL 2 · INTEGRATION PARTNER"), t("Ihr Katalog fix im System", "Your catalogue built into the system"),
+               card(t("INTEGRATIONS-PARTNER", "INTEGRATION PARTNER"), t("Ihr Katalog fix im System", "Your catalogue built into the system"),
                     t("Wir hinterlegen Ihren gesamten Produktkatalog als Standard-Sortiment inklusive direkter Bestellanbindung.",
                       "We load your whole product catalogue as the standard range, including direct ordering."),
                     checks([("Maximale Kundenbindung durch 1-Klick-Nachbestellung", "Maximum customer loyalty through one-click reordering"),
                             ("Höhere Bestellfrequenz &amp; weniger Bestellfehler", "More frequent orders &amp; fewer ordering mistakes"),
-                            ("Attraktive Partnerkonditionen &amp; Pilot-Programm", "Attractive partner terms &amp; pilot programme")]), " featured")]), white=True)
+                            ("Attraktive Partnerkonditionen &amp; Pilot-Programm", "Attractive partner terms &amp; pilot programme")]), " featured"), white=True)
      + cta_box(t("Werden Sie offizieller Distributionspartner", "Become an official distribution partner"),
                t("Lassen Sie uns in 20 Minuten besprechen, wie wir Ihren Katalog integrieren und gemeinsam Ihre Kunden-Studios in Deutschland und der Schweiz digitalisieren.",
                  "Let’s discuss in 20 minutes how we integrate your catalogue and digitise your customers’ studios in Germany and Switzerland together."),
