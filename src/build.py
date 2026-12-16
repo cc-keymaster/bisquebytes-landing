@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = (ROOT / "src/mark.svg").read_text()
-V = "6"  # raise when site.css or site.js changes, so browsers fetch the new file
+V = "7"  # raise when site.css or site.js changes, so browsers fetch the new file
 MAIL = "hallo@bisquebytes.pro"
 
 
@@ -42,13 +42,6 @@ NAV = [
     ("grosshaendler.html", t("Für Grosshändler", "For wholesalers")),
     ("app.html", t("Die App", "The app")),
 ]
-NAV_STUDIO = [
-    ("index.html", t("Übersicht", "Overview")),
-    ("kreativstudios.html", t("Kreativstudios", "Studios")),
-    ("app.html", t("App", "App")),
-    ("grosshaendler.html", t("Grosshändler", "Wholesalers")),
-]
-
 # The picture of the four flows: (icon, name, text, steps)
 FLOWS = [
     ("card", ("Finanz-Fluss", "Finance Flow"),
@@ -176,16 +169,11 @@ LEGAL = f'<a href="datenschutz.html">{t("Datenschutz", "Privacy")}</a> · <a hre
 
 
 def page(fn, title, title_en, desc, main):
-    studio = fn == "kreativstudios.html"
-    button = jump("preis" if studio else "kontakt", t("Demo anfragen", "Request a demo"), "btn btn-primary")
+    button = jump("preis" if fn == "kreativstudios.html" else "kontakt", t("Demo anfragen", "Request a demo"), "btn btn-primary")
     nav = "\n".join(
-        f'        <a href="{f}" data-page="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == fn else ""}>{n}</a>' for f, n in (NAV_STUDIO if studio else NAV))
+        f'        <a href="{f}" data-page="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == fn else ""}>{n}</a>' for f, n in NAV)
     foot = "\n".join(f"        {link(f, n)}" for f, n in NAV)
-    if studio:
-        footer = f"""    <p class="footer-line"><strong>Bisque &amp; Bytes</strong> · {t("Das Betriebssystem für Kreativstudios weltweit", "The operating system for creative studios worldwide")} · <a href="mailto:{MAIL}">{MAIL}</a></p>
-    <p class="footer-line legal">{LEGAL}</p>"""
-    else:
-        footer = f"""    <div class="footer-inner">
+    footer = f"""    <div class="footer-inner">
       <div>
         <strong>Bisque &amp; Bytes</strong>
         <p>{CLAIM}</p>
@@ -354,7 +342,7 @@ page("kreativstudios.html",
   </div>
   <section id="flows">
     <div class="container">
-      <div class="section-header center">
+      <div class="section-header">
         <h2>{t("Vier Flows. Ein durchgängiger Takt.", "Four flows. One steady rhythm.")}</h2>
         <p>{t("Vom ersten Klick deines Gastes bis zur automatischen Nachbestellung beim Grosshändler greift alles ineinander.",
               "From your guest’s first click to the automatic reorder at the wholesaler, everything works together.")}</p>
@@ -363,9 +351,11 @@ page("kreativstudios.html",
     </div>
   </section>
   <section class="pricing" id="preis">
-    <div class="pricing-inner">
+    <div class="container">
+      <div class="section-header">
       <h2>{t("Ein System. Ein klarer Preis.", "One system. One clear price.")}</h2>
       <p>{t("Voller Funktionsumfang für dein Studio – weltweit skalierbar, ohne Paket-Dschungel.", "The full feature set for your studio, scalable worldwide, without a jungle of packages.")}</p>
+      </div>
       <div class="price-card">
         <div class="price-split">
           <div class="price-box">
