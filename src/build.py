@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = (ROOT / "src/mark.svg").read_text()
-V = "5"  # raise when site.css or site.js changes, so browsers fetch the new file
+V = "6"  # raise when site.css or site.js changes, so browsers fetch the new file
 MAIL = "hallo@bisquebytes.pro"
 
 
@@ -153,8 +153,8 @@ def cta_box(title, text, button, white=False):
 """
 
 
-def hero(badge, h1, lead, actions, center=False):
-    return f"""  <div class="hero{' center' if center else ''}">
+def hero(badge, h1, lead, actions):
+    return f"""  <div class="hero">
     <div class="container">
       <span class="badge">{badge}</span>
       <h1>{h1}</h1>
@@ -177,7 +177,7 @@ LEGAL = f'<a href="datenschutz.html">{t("Datenschutz", "Privacy")}</a> · <a hre
 
 def page(fn, title, title_en, desc, main):
     studio = fn == "kreativstudios.html"
-    button = jump("preis", "Live-Demo", "btn btn-primary") if studio else jump("kontakt", t("Demo anfragen", "Request a demo"), "btn btn-primary")
+    button = jump("preis" if studio else "kontakt", t("Demo anfragen", "Request a demo"), "btn btn-primary")
     nav = "\n".join(
         f'        <a href="{f}" data-page="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == fn else ""}>{n}</a>' for f, n in (NAV_STUDIO if studio else NAV))
     foot = "\n".join(f"        {link(f, n)}" for f, n in NAV)
@@ -346,7 +346,7 @@ page("kreativstudios.html",
           t("Buchung, App, Kasse, Brennprozess, Buchhaltung und der komplette Grosshändler-Katalog in einem nahtlosen System – bereit für jeden Standort weltweit.",
             "Bookings, app, till, kiln process, accounting and the complete wholesaler catalogue in one seamless system, ready for any location worldwide."),
           (jump("preis", t("Studio starten", "Start your studio"), "btn btn-primary"),
-           jump("flows", t("Die 4 Flows entdecken", "Discover the 4 flows"), "btn btn-ghost")), center=True)
+           jump("flows", t("Die 4 Flows entdecken", "Discover the 4 flows"), "btn btn-ghost")))
      + f"""  <div class="global-strip">
     <div class="container">
 {strip}
