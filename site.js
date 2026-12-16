@@ -18,5 +18,8 @@
   setLang(asked === 'de' || asked === 'en' ? asked : browser);
 
   var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a[href^="#"]')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
   btn.addEventListener('click', function () { btn.setAttribute('aria-expanded', String(nav.classList.toggle('open'))); });
 })();
